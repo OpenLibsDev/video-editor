@@ -1,0 +1,49 @@
+{
+  "name": "@openlibsdev/video-editor",
+  "version": "1.0.0",
+  "description": "Video editing in the browser on WebCodecs: trim, convert to MP4, WebM or MKV, make a GIF, extract the sound, change speed, size, rotation, apply filters and add captions. The file never leaves the computer and no codec is downloaded.",
+  "type": "module",
+  "main": "./src/video-editor.js",
+  "module": "./src/video-editor.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/video-editor.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "esm",
+    "browser",
+    "video",
+    "editor"
+  ],
+  "license": "MIT",
+  "author": "OpenLibsDev",
+  "homepage": "https://openlibs.dev/en/app/video-editor/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/video-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/video-editor/issues"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@openlibsdev/font-forge": "^1.0.0",
+    "@openlibsdev/image-forge": "^1.0.0",
+    "gifenc": "^1.0.3",
+    "mediabunny": "^1.66.0"
+  }
+}
