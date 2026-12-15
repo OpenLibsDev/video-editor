@@ -2,7 +2,7 @@
 
 ## 1.0.1
 
-- No changes in the library code: the version number follows the app on openlibs.dev, whose 1.0.1 shows the app's own name in the Journal window.
+- The caption now uses font-forge's default family for the page's language (Zakon Text or DejaVu Sans) instead of a fixed font; requires @openlibsdev/font-forge 1.0.1.
 
 ## 1.0.0
 

@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
-    "@openlibsdev/font-forge": "^1.0.0",
+    "@openlibsdev/font-forge": "^1.0.1",
     "@openlibsdev/image-forge": "^1.0.0",
     "gifenc": "^1.0.3",
     "mediabunny": "^1.66.0"

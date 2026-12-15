@@ -71,7 +71,7 @@ const DEFAULTS = {
     format: "mp4", audioFormat: "mp3",
     gifWidth: 480, gifFps: 12,
     speed: 1, height: 720, rotate: "cw", filter: "gray",
-    text: "", textFamily: "DejaVu Sans", textBold: true, textItalic: false, textSize: 8,
+    text: "", textFamily: textFontData.defaults.family, textBold: true, textItalic: false, textSize: 8,
     textColor: "#ffffff", textPos: "bottom", textBox: true, boxColor: "#000000"
 };
 
