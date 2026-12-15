@@ -20,7 +20,7 @@ Or straight in a page, without a build step (jsDelivr resolves the dependencies)
 
 ```html
 <script type="module">
-  import VideoEditor from "https://cdn.jsdelivr.net/npm/@openlibsdev/video-editor@1.0.0/+esm";
+  import VideoEditor from "https://cdn.jsdelivr.net/npm/@openlibsdev/video-editor@1.0.1/+esm";
 </script>
 ```
 

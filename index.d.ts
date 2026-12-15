@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/video-editor 1.0.0
+// Type definitions for @openlibsdev/video-editor 1.0.1
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/video-editor/
 /** VideoEditor.createEngine() */
 export interface VideoEditorInstance {

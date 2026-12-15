@@ -45,7 +45,7 @@ import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { textFontData } from "@openlibsdev/font-forge";
 import { listNamedColors, namedColorTexts, findNamedColor } from "@openlibsdev/image-forge";
 
-const APP = { name: "Video-Editor", version: "1.0.0", created: "2026-11-14" };
+const APP = { name: "Video-Editor", version: "1.0.1", created: "2026-11-14" };
 
 const OPS = {
     trim: { icon: "scissors" }, convert: { icon: "arrow-left-right" }, gif: { icon: "filetype-gif" },

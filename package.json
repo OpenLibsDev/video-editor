@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/video-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Video editing in the browser on WebCodecs: trim, convert to MP4, WebM or MKV, make a GIF, extract the sound, change speed, size, rotation, apply filters and add captions. The file never leaves the computer and no codec is downloaded.",
   "type": "module",
   "main": "./src/video-editor.js",
