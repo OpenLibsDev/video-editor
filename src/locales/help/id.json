@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Memulai",
+   "Pengaturan ada di kiri, pratinjau di kanan (di ponsel pratinjau ada di atas). Buka video dengan \"Buka video\" atau jatuhkan file ke pratinjau: MP4, WebM, MOV, MKV, AVI, dan format lain. Video diproses di perangkat Anda oleh codec bawaan browser dan tidak pernah diunggah."
+  ],
+  [
+   "Memilih bagian",
+   "Seret dua pegangan di bawah video untuk menentukan awal dan akhir, atau ketik waktunya (JJ:MM:DD.mmm, MM:DD, atau detik). \"Mulai di sini\" dan \"Akhir di sini\" (tombol I dan O) mengambil posisi saat ini. \"Putar pilihan\" memutar dari awal dan berhenti di akhir; \"Seluruh video\" memilih semuanya. Semua perubahan bekerja pada bagian yang dipilih."
+  ],
+  [
+   "Perubahan dan penyimpanan",
+   "Di \"Perubahan\" centang perubahan apa saja: semuanya diterapkan bersama dalam satu kali proses. \"Ukuran\" menurunkan tinggi bingkai (video yang lebih kecil tidak pernah diperbesar). \"Putar\" memutar atau mencerminkan gambar. \"Efek\" membuat gambar hitam putih, sepia, lebih terang, lebih kontras, terbalik warnanya, buram, lebih tajam, atau menambah vinyet. \"Keterangan\" menggambar teks di atas video. \"Kecepatan\" mengubah tempo dari 0,25× hingga 4× dan menjaga nada suara. \"Bisukan\" menghapus suara. Tanpa perubahan, hanya bagian yang dipilih yang dipotong. Di \"Simpan sebagai\" pilih \"Video\" (MP4, WebM, atau MKV), GIF (gambar animasi dengan paletnya sendiri; termasuk putaran, efek, teks, dan kecepatan) atau \"Audio\" (MP3, WAV, atau OGG; dengan kecepatan). Pratinjau langsung menampilkan efek, teks, dan kecepatan; putaran dan ukuran terlihat di hasil."
+  ],
+  [
+   "Teks",
+   "Pilih \"Teks\", ketik teksnya, dan pilih fon di kartu \"Teks\": tebal, miring, dan ukuran dalam persen tinggi bingkai. Atur warna teks, posisi (atas, tengah, atau bawah) dan, jika mau, latar di bawah teks beserta warnanya. Hanya fon TrueType / OpenType yang dapat digambar ke video; Anda dapat mengunggah file fon sendiri."
+  ],
+  [
+   "Pemrosesan dan hasil",
+   "Tekan \"Proses\" (Ctrl+Enter). Tidak ada yang diunduh lebih dulu: codec bawaan browser yang bekerja, sering dengan akselerasi perangkat keras. Bilah menunjukkan kemajuan; \"Batal\" langsung menghentikannya. Hasil muncul di bawah pratinjau, siap diputar, dengan ukurannya; \"Unduh\" menyimpannya. Jika ada yang salah, pesan menyebutkan alasannya dan Jurnal menyimpan log mesin."
+  ],
+  [
+   "Tanda air",
+   "Centang “Tanda air”, tekan “Pilih gambar” dan pilih gambar (paling baik logo berlatar transparan). Pilih posisi, ukuran dalam % lebar bingkai, dan opasitas; pratinjau langsung menampilkannya. Masuk ke video dan GIF."
+  ],
+  [
+   "Trek suara",
+   "Centang “Trek suara”, tekan “Pilih suara” dan pilih berkas suara (MP3, WAV, OGG, dan lainnya, atau video). “Suara baru” mengatur volumenya; “Suara asli video” mempertahankan suara video di bawahnya (0% menggantinya). Suara yang lebih panjang dipotong dengan peredupan singkat. Masuk ke video dan ke “Audio”."
+  ],
+  [
+   "Ekspor, impor, urungkan, dan jurnal",
+   "\"Ekspor\" mengunduh hasil atau menyimpan pengaturan sebagai proyek (.json); \"Impor\" memuat proyek itu. Proyek menyimpan pengaturan, bukan video. \"Pulihkan pekerjaan yang belum disimpan\" di Impor mengembalikan pengaturan terakhir dan video hingga 200 MB. Urungkan dan Ulangi (Ctrl+Z, Ctrl+Y) menelusuri pengaturan, Ctrl+S menyimpan proyek. Jurnal mencatat setiap tindakan."
+  ]
+ ]
+}

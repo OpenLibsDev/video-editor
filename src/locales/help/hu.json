@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Első lépések",
+   "A beállítások bal oldalt, az előnézet jobb oldalt vannak (telefonon az előnézet felül). Nyisson meg egy videót a „Videó megnyitása” gombbal, vagy húzza a fájlt az előnézetre: MP4, WebM, MOV, MKV, AVI és más formátumok. A videót az eszközén a böngésző saját kodekjei dolgozzák fel, és sehová sem töltődik fel."
+  ],
+  [
+   "A szakasz kiválasztása",
+   "Húzza a videó alatti két fogantyút a kezdet és a vég beállításához, vagy írja be az időket (ÓÓ:PP:MM.ezr, PP:MM vagy másodperc). A „Kezdet itt” és „Vég itt” (I és O billentyű) az aktuális pozíciót veszi. A „Kijelölés lejátszása” az elejétől játszik, és a végén megáll; a „Teljes videó” mindent kijelöl. Minden módosítás a kijelölt szakaszon dolgozik."
+  ],
+  [
+   "Módosítások és mentés",
+   "A „Módosítások” kártyán jelöljön be tetszőleges módosításokat: mind együtt, egyetlen menetben érvényesül. A „Méret” csökkenti a képkocka magasságát (kisebb videót sosem nagyít). A „Forgatás” elforgatja vagy tükrözi a képet. Az „Effekt” fekete-fehérré, szépiássá, világosabbá, kontrasztosabbá, inverzzé, elmosottá, élesebbé teszi, vagy vignettát ad hozzá. A „Felirat” szöveget rajzol a videóra. A „Sebesség” 0,25× és 4× között változtatja a tempót, a hang magassága marad. A „Némítás” eltávolítja a hangot. Módosítás nélkül csak a kijelölt szakasz vágódik ki. A „Mentés mint” kártyán válassza ezt: „Videó” (MP4, WebM vagy MKV), GIF (animált kép saját palettával; benne van a forgatás, az effekt, a felirat és a sebesség) vagy „Hang” (MP3, WAV vagy OGG; a sebességgel). Az előnézet azonnal mutatja az effektet, a feliratot és a sebességet; a forgatás és a méret az eredményben látszik."
+  ],
+  [
+   "Felirat",
+   "Válassza a „Felirat” műveletet, írja be a szöveget, és válasszon betűtípust a „Felirat” kártyán: félkövér, dőlt és a méret a képmagasság százalékában. Állítsa be a szöveg színét, helyét (fent, középen vagy lent), és ha kéri, a szöveg alatti hátteret és annak színét. Csak TrueType / OpenType betűtípus rajzolható a videóba; saját betűtípusfájlt is feltölthet."
+  ],
+  [
+   "Feldolgozás és eredmény",
+   "Nyomja meg a „Feldolgozás” gombot (Ctrl+Enter). Előre semmi sem töltődik le: a munkát a böngésző saját kodekjei végzik, gyakran hardveres gyorsítással. A sáv mutatja a haladást; a „Mégse” azonnal leállítja. Az eredmény az előnézet alatt jelenik meg lejátszható formában, a méretével; a „Letöltés” menti. Ha valami hiba történik, az üzenet megnevezi az okát, a Napló pedig megőrzi a motornaplót."
+  ],
+  [
+   "Vízjel",
+   "Jelölje be: „Vízjel”, nyomja meg: „Kép kiválasztása”, és válasszon képet (legjobb egy átlátszó hátterű logó). Válassza ki a helyet, a méretet a képkocka szélességének %-ában és az átlátszatlanságot; az előnézet azonnal mutatja. Videókba és GIF-ekbe kerül."
+  ],
+  [
+   "Hangsáv",
+   "Jelölje be: „Hangsáv”, nyomja meg: „Hang kiválasztása”, és válasszon hangfájlt (MP3, WAV, OGG és mások, vagy videó). Az „Új hang” a hangerejét állítja; a „A videó saját hangja” alatta hagyja a videó hangját (0% lecseréli). A hosszabb hangot rövid elhalkulással vágja le. Videókba és a „Hang” kimenetbe kerül."
+  ],
+  [
+   "Exportálás, importálás, visszavonás és napló",
+   "Az „Exportálás” letölti az eredményt, vagy projektként (.json) menti a beállításokat; az „Importálás” betölt egy ilyen projektet. A projekt a beállításokat tartalmazza, nem a videót. A „Nem mentett munka visszaállítása” az Importálásban visszahozza a legutóbbi beállításokat és a 200 MB-nál kisebb videókat. A Visszavonás és Újra (Ctrl+Z, Ctrl+Y) a beállításokon lépked, a Ctrl+S menti a projektet. A napló minden műveletet felsorol."
+  ]
+ ]
+}

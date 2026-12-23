@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Başlarken",
+   "Ayarlar solda, önizleme sağdadır (telefonda önizleme üsttedir). \"Video aç\" düğmesiyle bir video açın veya dosyayı önizlemeye bırakın: MP4, WebM, MOV, MKV, AVI ve diğer biçimler. Video, cihazınızda tarayıcının kendi codec'leriyle işlenir ve hiçbir yere yüklenmez."
+  ],
+  [
+   "Bölümü seçme",
+   "Başlangıcı ve bitişi ayarlamak için videonun altındaki iki tutamacı sürükleyin veya süreleri yazın (SS:DD:SS.mmm, DD:SS veya saniye). \"Başlangıç burası\" ve \"Bitiş burası\" (I ve O tuşları) geçerli konumu alır. \"Seçimi oynat\" baştan oynatır ve bitişte durur; \"Tüm video\" her şeyi seçer. Tüm değişiklikler seçilen bölümde çalışır."
+  ],
+  [
+   "Değişiklikler ve kaydetme",
+   "\"Değişiklikler\" kartında istediğiniz değişiklikleri işaretleyin: hepsi tek geçişte birlikte uygulanır. \"Boyut\" kare yüksekliğini düşürür (daha küçük bir video asla büyütülmez). \"Döndür\" resmi döndürür veya aynalar. \"Efekt\" görüntüyü siyah beyaz, sepya, daha parlak, daha kontrastlı, ters renkli, bulanık, daha keskin yapar veya vinyet ekler. \"Altyazı\" videonun üzerine metin çizer. \"Hız\" temposu 0,25× ile 4× arasında değiştirir ve ses tonunu korur. \"Sessiz\" sesi kaldırır. Değişiklik yoksa yalnızca seçilen bölüm kesilir. \"Farklı kaydet\" kartında \"Video\" (MP4, WebM veya MKV), GIF (kendi paletiyle hareketli resim; döndürme, efekt, yazı ve hızı içerir) ya da \"Ses\" (MP3, WAV veya OGG; hızla) seçin. Önizleme efekti, yazıyı ve hızı hemen gösterir; döndürme ve boyut sonuçta görünür."
+  ],
+  [
+   "Yazı",
+   "\"Yazı\"yı seçin, metni yazın ve \"Yazı\" kartında yazı tipini seçin: kalın, italik ve kare yüksekliğinin yüzdesi olarak boyut. Metin rengini, konumu (üst, orta veya alt) ve isterseniz metnin altında bir arka plan ile rengini ayarlayın. Videoya yalnızca TrueType / OpenType yazı tipleri çizilebilir; kendi yazı tipi dosyanızı yükleyebilirsiniz."
+  ],
+  [
+   "İşleme ve sonuç",
+   "\"İşle\"ye basın (Ctrl+Enter). Önceden hiçbir şey indirilmez: işi tarayıcının kendi codec'leri, çoğu zaman donanım hızlandırmasıyla yapar. Çubuk ilerlemeyi gösterir; \"İptal\" hemen durdurur. Sonuç, önizlemenin altında oynatılmaya hazır olarak boyutuyla birlikte görünür; \"İndir\" onu kaydeder. Bir sorun olursa mesaj nedenini söyler ve Günlük motor günlüğünü saklar."
+  ],
+  [
+   "Filigran",
+   "“Filigran” işaretleyin, “Resim seç” düğmesine basın ve bir resim seçin (en iyisi saydam arka planlı bir logo). Konumu, kare genişliğinin yüzdesi olarak boyutu ve opaklığı seçin; önizleme hemen gösterir. Videolara ve GIF’lere eklenir."
+  ],
+  [
+   "Ses parçası",
+   "“Ses parçası” işaretleyin, “Ses seç” düğmesine basın ve bir ses dosyası seçin (MP3, WAV, OGG ve diğerleri ya da bir video). “Yeni ses” ses düzeyini ayarlar; “Videonun kendi sesi” videonun sesini altta tutar (%0 onu değiştirir). Daha uzun ses kısa bir kısılmayla kesilir. Videolara ve “Ses” çıktısına eklenir."
+  ],
+  [
+   "Dışa aktarma, içe aktarma, geri alma ve günlük",
+   "\"Dışa aktar\" sonucu indirir veya ayarları proje (.json) olarak kaydeder; \"İçe aktar\" böyle bir projeyi yükler. Proje ayarları tutar, videoyu değil. İçe aktar'daki \"Kaydedilmemiş çalışmayı geri yükle\" son ayarları ve 200 MB'a kadar videoları geri getirir. Geri al ve Yinele (Ctrl+Z, Ctrl+Y) ayarlarda gezinir, Ctrl+S projeyi kaydeder. Günlük her işlemi listeler."
+  ]
+ ]
+}

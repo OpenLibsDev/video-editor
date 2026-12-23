@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Začínáme",
+   "Nastavení je vlevo, náhled vpravo (na telefonu je náhled nahoře). Otevřete video tlačítkem „Otevřít video“ nebo soubor přetáhněte na náhled: MP4, WebM, MOV, MKV, AVI a další formáty. Video se zpracovává ve vašem zařízení vlastními kodeky prohlížeče a nikam se nenahrává."
+  ],
+  [
+   "Výběr úseku",
+   "Přetáhněte dvě úchytky pod videem a nastavte začátek a konec, nebo napište časy (HH:MM:SS.mmm, MM:SS nebo sekundy). „Začátek zde“ a „Konec zde“ (klávesy I a O) vezmou aktuální pozici. „Přehrát výběr“ hraje od začátku a zastaví na konci; „Celé video“ vybere vše. Všechny úpravy pracují s vybraným úsekem."
+  ],
+  [
+   "Úpravy a ukládání",
+   "V kartě „Úpravy“ zaškrtněte libovolné úpravy: všechny se použijí společně v jednom průchodu. „Velikost“ zmenší výšku snímku (menší video se nikdy nezvětší). „Otočení“ otočí nebo zrcadlí obraz. „Efekt“ ho udělá černobílý, v sépii, světlejší, kontrastnější, invertovaný, rozmazaný, ostřejší nebo přidá vinětu. „Titulek“ nakreslí text přes video. „Rychlost“ mění tempo od 0,25× do 4× a zachová výšku hlasu. „Ztlumit“ odstraní zvuk. Bez úprav se jen vyřízne vybraný úsek. V kartě „Uložit jako“ zvolte „Video“ (MP4, WebM nebo MKV), GIF (animovaný obrázek s vlastní paletou; zahrnuje otočení, efekt, titulek a rychlost) nebo „Zvuk“ (MP3, WAV nebo OGG; s rychlostí). Náhled hned ukazuje efekt, titulek a rychlost; otočení a velikost uvidíte ve výsledku."
+  ],
+  [
+   "Titulek",
+   "Zvolte „Titulek“, napište text a vyberte písmo v kartě „Titulek“: tučné, kurzíva a velikost v procentech výšky snímku. Nastavte barvu textu, polohu (nahoře, uprostřed nebo dole) a případně podklad pod textem a jeho barvu. Do videa lze vykreslit jen písma TrueType / OpenType; můžete nahrát vlastní soubor písma."
+  ],
+  [
+   "Zpracování a výsledek",
+   "Stiskněte „Zpracovat“ (Ctrl+Enter). Předem se nic nestahuje: práci odvedou vlastní kodeky prohlížeče, často s hardwarovou akcelerací. Pruh ukazuje postup; „Zrušit“ zastaví ihned. Výsledek se objeví pod náhledem, připravený k přehrání, s velikostí; „Stáhnout“ ho uloží. Když se něco pokazí, zpráva uvede důvod a Deník uchová protokol jádra."
+  ],
+  [
+   "Vodoznak",
+   "Zaškrtněte „Vodoznak“, stiskněte „Vybrat obrázek“ a vyberte obrázek (nejlépe logo s průhledným pozadím). Zvolte umístění, velikost v % šířky snímku a krytí; náhled ho hned ukáže. Jde do videí i GIFů."
+  ],
+  [
+   "Zvuková stopa",
+   "Zaškrtněte „Zvuková stopa“, stiskněte „Vybrat zvuk“ a vyberte zvukový soubor (MP3, WAV, OGG a další, nebo video). „Nový zvuk“ nastaví jeho hlasitost; „Vlastní zvuk videa“ ponechá pod ním zvuk videa (0 % ho nahradí). Delší zvuk se ořízne s krátkým zeslabením. Jde do videí i do „Zvuk“."
+  ],
+  [
+   "Export, import, zpět a žurnál",
+   "„Export“ stáhne výsledek nebo uloží nastavení jako projekt (.json); „Import“ takový projekt načte. Projekt obsahuje nastavení, ne video. „Obnovit neuloženou práci“ v Importu vrátí poslední nastavení a videa do 200 MB. Zpět a Znovu (Ctrl+Z, Ctrl+Y) procházejí nastavení, Ctrl+S uloží projekt. Žurnál vypisuje každou akci."
+  ]
+ ]
+}

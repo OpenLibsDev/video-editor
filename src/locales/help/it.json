@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Per iniziare",
+   "Le impostazioni sono a sinistra, l'anteprima a destra (sul telefono l'anteprima è in alto). Apri un video con «Apri un video» o trascina il file sull'anteprima: MP4, WebM, MOV, MKV, AVI e altri formati. Il video viene elaborato sul tuo dispositivo dai codec del tuo browser e non viene mai caricato."
+  ],
+  [
+   "Scegliere il tratto",
+   "Trascina le due maniglie sotto il video per fissare inizio e fine, oppure scrivi i tempi (HH:MM:SS.mmm, MM:SS o secondi). «Inizio qui» e «Fine qui» (tasti I e O) prendono la posizione attuale. «Riproduci la selezione» parte dall'inizio e si ferma alla fine; «Tutto il video» seleziona tutto. Tutte le modifiche agiscono sul tratto scelto."
+  ],
+  [
+   "Modifiche e salvataggio",
+   "In «Modifiche» seleziona le modifiche che vuoi: si applicano tutte insieme in un solo passaggio. «Dimensione» riduce l’altezza del fotogramma (un video più piccolo non viene mai ingrandito). «Ruota» ruota o rispecchia l’immagine. «Effetto» la rende in bianco e nero, seppia, più luminosa, più contrastata, invertita, sfocata, più nitida o aggiunge una vignettatura. «Didascalia» disegna un testo sul video. «Velocità» cambia il ritmo da 0,25× a 4× mantenendo l’altezza della voce. «Muto» toglie l’audio. Senza modifiche viene solo tagliato il tratto scelto. In «Salva come» scegli «Video» (MP4, WebM o MKV), GIF (un’immagine animata con la sua tavolozza; include rotazione, effetto, didascalia e velocità) o «Audio» (MP3, WAV o OGG; con la velocità). L’anteprima mostra subito effetto, didascalia e velocità; rotazione e dimensione si vedono nel risultato."
+  ],
+  [
+   "Didascalia",
+   "Scegli «Didascalia», poi scrivi il testo e scegli il font nella scheda «Didascalia»: grassetto, corsivo e dimensione in percentuale dell'altezza del fotogramma. Imposta il colore del testo, la posizione (in alto, al centro o in basso) e, se vuoi, uno sfondo sotto il testo e il suo colore. Nel video si possono disegnare solo font TrueType / OpenType; puoi caricare un tuo file di font."
+  ],
+  [
+   "Elaborazione e risultato",
+   "Premi «Elabora» (Ctrl+Invio). Non si scarica nulla prima: i codec del browser fanno il lavoro, spesso con l’accelerazione hardware. La barra mostra l'avanzamento; «Annulla» lo ferma subito. Il risultato appare sotto l'anteprima, pronto da riprodurre, con le dimensioni; «Scarica» lo salva. Se qualcosa va storto, il messaggio indica il motivo e il Diario conserva il registro del motore."
+  ],
+  [
+   "Filigrana",
+   "Spuntate «Filigrana», premete «Scegli un’immagine» e scegliete un’immagine (meglio un logo con sfondo trasparente). Scegliete posizione, dimensione in % della larghezza del fotogramma e opacità; l’anteprima la mostra subito. Va nei video e nelle GIF."
+  ],
+  [
+   "Colonna sonora",
+   "Spuntate «Colonna sonora», premete «Scegli un suono» e scegliete un file audio (MP3, WAV, OGG e altri, o un video). «Nuovo suono» regola il suo volume; «Audio originale del video» mantiene sotto l’audio del video (0% lo sostituisce). Un audio più lungo viene tagliato con una breve dissolvenza. Va nei video e in «Audio»."
+  ],
+  [
+   "Esporta, importa, annulla e registro",
+   "«Esporta» scarica il risultato o salva le impostazioni come progetto (.json); «Importa» carica un tale progetto. Il progetto contiene le impostazioni, non il video. «Ripristina il lavoro non salvato» in Importa recupera le ultime impostazioni e i video fino a 200 MB. Annulla e Ripeti (Ctrl+Z, Ctrl+Y) scorrono le impostazioni, Ctrl+S salva il progetto. Il registro elenca ogni azione."
+  ]
+ ]
+}

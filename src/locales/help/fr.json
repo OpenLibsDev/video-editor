@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Premiers pas",
+   "Les réglages sont à gauche, l'aperçu à droite (sur un téléphone, l'aperçu est en haut). Ouvrez une vidéo avec « Ouvrir une vidéo » ou déposez le fichier sur l'aperçu : MP4, WebM, MOV, MKV, AVI et d'autres formats. La vidéo est traitée sur votre appareil par les codecs de votre navigateur et n’est jamais envoyée."
+  ],
+  [
+   "Choisir le passage",
+   "Faites glisser les deux poignées sous la vidéo pour fixer le début et la fin, ou saisissez les temps (HH:MM:SS.mmm, MM:SS ou secondes). « Début ici » et « Fin ici » (touches I et O) prennent la position de lecture actuelle. « Lire la sélection » lit depuis le début et s'arrête à la fin ; « Vidéo entière » sélectionne tout. Toutes les modifications agissent sur le passage choisi."
+  ],
+  [
+   "Modifications et enregistrement",
+   "Dans « Modifications », cochez les modifications voulues : elles s’appliquent toutes ensemble en une seule passe. « Taille » réduit la hauteur de l’image (une vidéo plus petite n’est jamais agrandie). « Rotation » tourne ou retourne l’image. « Effet » la met en noir et blanc, en sépia, plus claire, plus contrastée, inversée, floue, plus nette ou ajoute un vignettage. « Légende » dessine un texte sur la vidéo. « Vitesse » change le tempo de 0,25× à 4× en gardant la hauteur de la voix. « Muet » supprime le son. Sans modification, seul le passage choisi est coupé. Dans « Enregistrer en », choisissez « Vidéo » (MP4, WebM ou MKV), GIF (une image animée avec sa propre palette ; elle reprend la rotation, l’effet, la légende et la vitesse) ou « Audio » (MP3, WAV ou OGG ; avec la vitesse). L’aperçu montre aussitôt l’effet, la légende et la vitesse ; la rotation et la taille se voient dans le résultat."
+  ],
+  [
+   "Légende",
+   "Choisissez « Légende », puis saisissez le texte et choisissez la police dans la carte « Légende » : gras, italique et taille en pourcentage de la hauteur de l'image. Réglez la couleur du texte, la position (haut, centre ou bas) et, si vous voulez, un fond sous le texte et sa couleur. Seules les polices TrueType / OpenType peuvent être dessinées dans la vidéo ; vous pouvez envoyer votre propre fichier de police."
+  ],
+  [
+   "Traitement et résultat",
+   "Appuyez sur « Traiter » (Ctrl+Entrée). Rien n’est téléchargé au préalable : les codecs du navigateur font le travail, souvent avec l’accélération matérielle. La barre montre l'avancement ; « Annuler » arrête aussitôt. Le résultat apparaît sous l'aperçu, prêt à être lu, avec sa taille ; « Télécharger » l'enregistre. En cas de problème, le message indique la raison et le Journal conserve le journal du moteur."
+  ],
+  [
+   "Filigrane",
+   "Cochez « Filigrane », appuyez sur « Choisir une image » et choisissez une image (de préférence un logo à fond transparent). Choisissez la position, la taille en % de la largeur de l’image et l’opacité ; l’aperçu l’affiche aussitôt. Il va dans les vidéos et les GIF."
+  ],
+  [
+   "Bande son",
+   "Cochez « Bande son », appuyez sur « Choisir un son » et choisissez un fichier son (MP3, WAV, OGG et autres, ou une vidéo). « Nouveau son » règle son volume ; « Son d’origine de la vidéo » garde le son de la vidéo dessous (0 % le remplace). Un son plus long est coupé avec un court fondu. Elle va dans les vidéos et dans « Audio »."
+  ],
+  [
+   "Export, import, annulation et journal",
+   "« Exporter » télécharge le résultat ou enregistre les réglages comme projet (.json) ; « Importer » charge un tel projet. Le projet garde les réglages, pas la vidéo. « Restaurer le travail non enregistré » dans Importer récupère les derniers réglages et les vidéos jusqu'à 200 Mo. Annuler et Rétablir (Ctrl+Z, Ctrl+Y) parcourent les réglages, Ctrl+S enregistre le projet. Le journal liste chaque action."
+  ]
+ ]
+}

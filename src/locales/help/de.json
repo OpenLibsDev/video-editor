@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Erste Schritte",
+   "Die Einstellungen sind links, die Vorschau rechts (auf dem Handy ist die Vorschau oben). Öffnen Sie ein Video mit „Video öffnen“ oder ziehen Sie die Datei auf die Vorschau: MP4, WebM, MOV, MKV, AVI und andere Formate. Das Video wird auf Ihrem Gerät mit den eigenen Codecs Ihres Browsers verarbeitet und nie hochgeladen."
+  ],
+  [
+   "Den Abschnitt wählen",
+   "Ziehen Sie die zwei Griffe unter dem Video, um Anfang und Ende festzulegen, oder tippen Sie die Zeiten ein (HH:MM:SS.mmm, MM:SS oder Sekunden). „Anfang hier“ und „Ende hier“ (Tasten I und O) übernehmen die aktuelle Wiedergabeposition. „Abschnitt abspielen“ spielt ab dem Anfang und hält am Ende; „Ganzes Video“ wählt alles. Alle Änderungen wirken auf den gewählten Abschnitt."
+  ],
+  [
+   "Änderungen und Speichern",
+   "Wählen Sie in „Änderungen“ beliebige Änderungen: Alle wirken zusammen in einem Durchgang. „Größe“ verringert die Bildhöhe (ein kleineres Video wird nie vergrößert). „Drehen“ dreht oder spiegelt das Bild. „Effekt“ macht es schwarz-weiß, sepia, heller, kontrastreicher, invertiert, unscharf, schärfer oder fügt eine Vignette hinzu. „Beschriftung“ zeichnet einen Text über das Video. „Geschwindigkeit“ ändert das Tempo von 0,25× bis 4× und behält die Tonhöhe der Stimme. „Stumm“ entfernt den Ton. Ohne Änderung wird nur der gewählte Abschnitt ausgeschnitten. Wählen Sie unter „Speichern als“ „Video“ (MP4, WebM oder MKV), GIF (ein animiertes Bild mit eigener Palette; es übernimmt Drehung, Effekt, Beschriftung und Tempo) oder „Audio“ (MP3, WAV oder OGG; es übernimmt das Tempo). Die Vorschau zeigt Effekt, Beschriftung und Tempo sofort; Drehung und Größe sieht man im Ergebnis."
+  ],
+  [
+   "Beschriftung",
+   "Wählen Sie „Beschriftung“, tippen Sie dann den Text in der Karte „Beschriftung“ und wählen Sie die Schrift: fett, kursiv und die Größe in Prozent der Bildhöhe. Legen Sie Textfarbe, Position (oben, Mitte oder unten) und auf Wunsch einen Hintergrund unter dem Text und dessen Farbe fest. Nur TrueType- / OpenType-Schriften können ins Video gezeichnet werden; Sie können eine eigene Schriftdatei hochladen."
+  ],
+  [
+   "Verarbeitung und Ergebnis",
+   "Drücken Sie „Verarbeiten“ (Strg+Enter). Vorher wird nichts heruntergeladen: Die eigenen Codecs des Browsers erledigen die Arbeit, oft mit Hardwarebeschleunigung. Der Balken zeigt den Fortschritt; „Abbrechen“ stoppt sofort. Das Ergebnis erscheint unter der Vorschau, abspielbar und mit Größe; „Herunterladen“ speichert es. Wenn etwas schiefgeht, nennt die Meldung den Grund, und das Protokoll enthält das Engine-Protokoll."
+  ],
+  [
+   "Wasserzeichen",
+   "Haken Sie „Wasserzeichen“ an, drücken Sie „Bild wählen“ und wählen Sie ein Bild (am besten ein Logo mit transparentem Hintergrund). Wählen Sie Position, Größe in % der Bildbreite und Deckkraft; die Vorschau zeigt es sofort. Es kommt in Videos und GIFs."
+  ],
+  [
+   "Tonspur",
+   "Haken Sie „Tonspur“ an, drücken Sie „Ton wählen“ und wählen Sie eine Tondatei (MP3, WAV, OGG und andere, oder ein Video). „Neuer Ton“ stellt ihre Lautstärke ein; „Eigener Ton des Videos“ behält den Ton des Videos darunter (0 % ersetzt ihn). Ein längerer Ton wird mit kurzer Ausblendung gekürzt. Sie kommt in Videos und in „Audio“."
+  ],
+  [
+   "Export, Import, Rückgängig und Journal",
+   "„Export“ lädt das Ergebnis herunter oder speichert die Einstellungen als Projekt (.json); „Import“ lädt ein solches Projekt. Das Projekt enthält die Einstellungen, nicht das Video. „Nicht gespeicherte Arbeit wiederherstellen“ im Import holt die letzten Einstellungen und Videos bis 200 MB zurück. Rückgängig und Wiederholen (Strg+Z, Strg+Y) gehen durch die Einstellungen, Strg+S speichert das Projekt. Das Journal listet jede Aktion."
+  ]
+ ]
+}

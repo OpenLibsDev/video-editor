@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Lehen urratsak",
+   "Ezarpenak ezkerrean daude eta aurrebista eskuinean (mugikorrean aurrebista goian). Ireki bideo bat «Ireki bideo bat» botoiarekin edo jaregin fitxategia aurrebistan: MP4, WebM, MOV, MKV, AVI eta beste formatu batzuk. Bideoa zure gailuan prozesatzen da nabigatzailearen kodekekin, eta ez da inora igotzen."
+  ],
+  [
+   "Zatia aukeratu",
+   "Arrastatu bideoaren azpiko bi heldulekuak hasiera eta amaiera zehazteko, edo idatzi denborak (HH:MM:SS.mmm, MM:SS edo segundoak). «Hasiera hemen» eta «Amaiera hemen» (I eta O teklak) uneko posizioa hartzen dute. «Erreproduzitu hautapena» hasieratik jotzen du eta amaieran gelditzen da; «Bideo osoa» dena hautatzen du. Aldaketa guztiek hautatutako zatian lan egiten dute."
+  ],
+  [
+   "Aldaketak eta gordetzea",
+   "«Aldaketak» txartelean markatu nahi dituzun aldaketak: denak batera aplikatzen dira pasaldi bakarrean. «Tamaina» aukerak fotogramaren altuera txikitzen du (bideo txikiagoa ez da inoiz handitzen). «Biratu» aukerak irudia biratzen edo islatzen du. «Efektua» aukerak irudia zuri-beltzean, sepian, argiago, kontraste handiagoarekin, alderantzikatuta, lausotuta edo zorrotzago jartzen du, edo bineta gehitzen du. «Azpititulua» aukerak testu bat marrazten du bideoaren gainean. «Abiadura» aukerak erritmoa 0,25×-tik 4×-ra aldatzen du eta ahotsaren tonua gordetzen du. «Isilarazi» aukerak soinua kentzen du. Aldaketarik gabe, hautatutako zatia bakarrik mozten da. «Gorde honela» txartelean aukeratu «Bideoa» (MP4, WebM edo MKV), GIF (paleta propioa duen irudi animatua; biraketa, efektua, testua eta abiadura hartzen ditu) edo «Audioa» (MP3, WAV edo OGG; abiadura hartzen du). Aurrebistak berehala erakusten ditu efektua, testua eta abiadura; biraketa eta tamaina emaitzan ikusten dira."
+  ],
+  [
+   "Testua",
+   "Aukeratu «Testua», idatzi testua eta aukeratu letra-tipoa «Testua» txartelean: lodia, etzana eta tamaina fotogramaren altueraren ehunekotan. Ezarri testuaren kolorea, kokapena (goian, erdian edo behean) eta, nahi baduzu, testuaren azpiko atzealdea eta haren kolorea. TrueType / OpenType letra-tipoak bakarrik marraz daitezke bideoan; zure letra-tipo fitxategia igo dezakezu."
+  ],
+  [
+   "Prozesatzea eta emaitza",
+   "Sakatu «Prozesatu» (Ctrl+Sartu). Ez da ezer aldez aurretik deskargatzen: nabigatzailearen kodekek egiten dute lana, askotan hardware-azelerazioarekin. Barrak aurrerapena erakusten du; «Utzi» botoiak berehala gelditzen du. Emaitza aurrebistaren azpian agertzen da, erreproduzitzeko prest, tamainarekin; «Deskargatu» botoiak gordetzen du. Zerbait gaizki ateratzen bada, mezuak arrazoia esaten du eta Egunkariak motorraren erregistroa gordetzen du."
+  ],
+  [
+   "Ur-marka",
+   "Markatu «Ur-marka», sakatu «Aukeratu irudia» eta aukeratu irudi bat (hobe atzealde gardeneko logotipo bat). Aukeratu kokapena, tamaina fotogramaren zabaleraren %-tan eta opakutasuna; aurrebistak berehala erakusten du. Bideoetara eta GIFetara doa."
+  ],
+  [
+   "Soinu-banda",
+   "Markatu «Soinu-banda», sakatu «Aukeratu soinua» eta aukeratu soinu-fitxategi bat (MP3, WAV, OGG eta beste batzuk, edo bideo bat). «Soinu berria» bere bolumena ezartzen du; «Bideoaren soinua» bideoaren soinua azpian mantentzen du (% 0k ordezkatzen du). Soinu luzeagoa iraungitze labur batekin mozten da. Bideoetara eta «Audioa»-ra doa."
+  ],
+  [
+   "Esportatu, inportatu, desegin eta erregistroa",
+   "«Esportatu» botoiak emaitza deskargatzen du edo ezarpenak proiektu gisa gordetzen ditu (.json); «Inportatu» botoiak proiektu hori kargatzen du. Proiektuak ezarpenak gordetzen ditu, ez bideoa. «Leheneratu gorde gabeko lana» botoiak azken ezarpenak eta 200 MB arteko bideoak itzultzen ditu. Desegin eta Berregin (Ctrl+Z, Ctrl+Y) ezarpenetan zehar mugitzen dira, Ctrl+S-k proiektua gordetzen du. Erregistroak ekintza guztiak zerrendatzen ditu."
+  ]
+ ]
+}

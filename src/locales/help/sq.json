@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Fillimi",
+   "Cilësimet janë majtas, pamja paraprake djathtas (në telefon pamja është lart). Hapni një video me „Hap një video” ose lëshoni skedarin mbi pamjen: MP4, WebM, MOV, MKV, AVI dhe formate të tjera. Videoja përpunohet në pajisjen tuaj nga kodekët e shfletuesit dhe nuk ngarkohet askund."
+  ],
+  [
+   "Zgjedhja e pjesës",
+   "Tërhiqni dy dorezat poshtë videos për fillimin dhe fundin, ose shkruani kohët (HH:MM:SS.mmm, MM:SS ose sekonda). „Fillimi këtu” dhe „Fundi këtu” (tastet I dhe O) marrin pozicionin aktual. „Luaj përzgjedhjen” luan nga fillimi dhe ndalet në fund; „E gjithë videoja” zgjedh gjithçka. Të gjitha ndryshimet punojnë me pjesën e zgjedhur."
+  ],
+  [
+   "Ndryshimet dhe ruajtja",
+   "Te „Ndryshimet“ shënoni çdo ndryshim që doni: të gjitha zbatohen bashkë në një kalim. „Madhësi“ ul lartësinë e kuadrit (një video më e vogël nuk zmadhohet kurrë). „Rrotullimi“ rrotullon ose pasqyron figurën. „Efekti“ e bën bardh e zi, sepia, më të ndritshme, më kontrast, të përmbysur, të turbullt, më të mprehtë ose shton një vinjetë. „Titra“ vizaton një tekst mbi video. „Shpejtësia“ ndryshon ritmin nga 0,25× në 4× dhe ruan lartësinë e zërit. „Pa zë“ heq zërin. Pa ndryshime pritet vetëm pjesa e zgjedhur. Te „Ruaje si“ zgjidhni „Video“ (MP4, WebM ose MKV), GIF (një figurë e animuar me paletën e vet; përfshin rrotullimin, efektin, titrën dhe shpejtësinë) ose „Audio“ (MP3, WAV ose OGG; me shpejtësinë). Pamja paraprake tregon menjëherë efektin, titrën dhe shpejtësinë; rrotullimi dhe madhësia duken në rezultat."
+  ],
+  [
+   "Mbishkrimi",
+   "Zgjidhni „Mbishkrim”, shkruani tekstin dhe zgjidhni shkronjat te karta „Mbishkrim”: të trasha, të pjerrëta dhe madhësia në përqindje të lartësisë së kuadrit. Caktoni ngjyrën e tekstit, pozicionin (lart, në qendër ose poshtë) dhe, nëse doni, një sfond nën tekst dhe ngjyrën e tij. Në video mund të vizatohen vetëm shkronja TrueType / OpenType; mund të ngarkoni skedarin tuaj."
+  ],
+  [
+   "Përpunimi dhe rezultati",
+   "Shtypni „Përpuno” (Ctrl+Enter). Asgjë nuk shkarkohet më parë: punën e bëjnë kodekët e shfletuesit, shpesh me përshpejtim harduerik. Shiriti tregon ecurinë; „Anulo” e ndal menjëherë. Rezultati shfaqet nën pamjen, gati për t'u luajtur, me madhësinë; „Shkarko” e ruan. Nëse diçka shkon keq, mesazhi tregon arsyen dhe Ditari ruan regjistrin e motorit."
+  ],
+  [
+   "Filigran",
+   "Shënoni «Filigran», shtypni «Zgjidh një figurë» dhe zgjidhni një foto (më mirë një logo me sfond të tejdukshëm). Zgjidhni pozicionin, madhësinë në % të gjerësisë së kuadrit dhe patejdukshmërinë; pamja paraprake e tregon menjëherë. Shkon në video dhe GIF."
+  ],
+  [
+   "Kolonë zanore",
+   "Shënoni «Kolonë zanore», shtypni «Zgjidh një tingull» dhe zgjidhni një skedar zëri (MP3, WAV, OGG e të tjerë, ose një video). «Tingull i ri» cakton volumin e tij; «Tingulli i vetë videos» mban poshtë tij zërin e videos (0% e zëvendëson). Një zë më i gjatë pritet me një shuarje të shkurtër. Shkon në video dhe te «Audio»."
+  ],
+  [
+   "Eksporti, importi, zhbërja dhe regjistri",
+   "„Eksporto” shkarkon rezultatin ose ruan cilësimet si projekt (.json); „Importo” ngarkon një projekt të tillë. Projekti ruan cilësimet, jo videon. „Rikthe punën e paruajtur” te Importo rikthen cilësimet e fundit dhe videot deri në 200 MB. Zhbëj dhe Ribëj (Ctrl+Z, Ctrl+Y) kalojnë nëpër cilësime, Ctrl+S ruan projektin. Regjistri liston çdo veprim."
+  ]
+ ]
+}

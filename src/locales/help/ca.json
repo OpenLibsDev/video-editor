@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primers passos",
+   "La configuració és a l'esquerra i la previsualització a la dreta (al mòbil, la previsualització és a dalt). Obriu un vídeo amb «Obre un vídeo» o deixeu anar el fitxer a la previsualització: MP4, WebM, MOV, MKV, AVI i altres formats. El vídeo es processa al teu dispositiu amb els còdecs del teu navegador i mai no es puja."
+  ],
+  [
+   "Triar el tram",
+   "Arrossegueu les dues nanses sota el vídeo per fixar l'inici i el final, o escriviu els temps (HH:MM:SS.mmm, MM:SS o segons). «Inici aquí» i «Final aquí» (tecles I i O) agafen la posició actual. «Reprodueix la selecció» reprodueix des de l'inici i s'atura al final; «Tot el vídeo» ho selecciona tot. Tots els canvis actuen sobre el tram triat."
+  ],
+  [
+   "Canvis i desament",
+   "A «Canvis» marqueu els canvis que vulgueu: tots s’apliquen junts en una sola passada. «Mida» redueix l’alçada del fotograma (un vídeo més petit no s’amplia mai). «Gira» gira o reflecteix la imatge. «Efecte» la posa en blanc i negre, sèpia, més clara, amb més contrast, invertida, desenfocada, més nítida o hi afegeix una vinyeta. «Rètol» dibuixa un text sobre el vídeo. «Velocitat» canvia el ritme de 0,25× a 4× i conserva el to de la veu. «Silencia» treu el so. Sense canvis, només es retalla el tram triat. A «Desa com a» trieu «Vídeo» (MP4, WebM o MKV), GIF (una imatge animada amb la seva pròpia paleta; inclou el gir, l’efecte, el rètol i la velocitat) o «Àudio» (MP3, WAV o OGG; amb la velocitat). La previsualització mostra de seguida l’efecte, el rètol i la velocitat; el gir i la mida es veuen en el resultat."
+  ],
+  [
+   "Rètol",
+   "Trieu «Rètol», escriviu el text i trieu el tipus de lletra a la targeta «Rètol»: negreta, cursiva i mida en percentatge de l'alçada del fotograma. Definiu el color del text, la posició (a dalt, al centre o a baix) i, si voleu, un fons sota el text i el seu color. Només es poden dibuixar al vídeo tipus de lletra TrueType / OpenType; podeu pujar el vostre propi fitxer."
+  ],
+  [
+   "Processament i resultat",
+   "Premeu «Processa» (Ctrl+Retorn). No es baixa res abans: els còdecs del navegador fan la feina, sovint amb acceleració per maquinari. La barra mostra l'avenç; «Cancel·la» l'atura de seguida. El resultat apareix sota la previsualització, a punt per reproduir, amb la mida; «Baixa» el desa. Si alguna cosa va malament, el missatge indica el motiu i el Diari conserva el registre del motor."
+  ],
+  [
+   "Marca d’aigua",
+   "Marqueu «Marca d’aigua», premeu «Tria una imatge» i trieu una imatge (millor un logotip amb fons transparent). Trieu la posició, la mida en % de l’amplada del fotograma i l’opacitat; la previsualització la mostra de seguida. Va als vídeos i als GIF."
+  ],
+  [
+   "Banda sonora",
+   "Marqueu «Banda sonora», premeu «Tria un so» i trieu un fitxer de so (MP3, WAV, OGG i altres, o un vídeo). «So nou» ajusta el seu volum; «So propi del vídeo» manté a sota el so del vídeo (0% el substitueix). Un so més llarg es talla amb una fosa breu. Va als vídeos i a «Àudio»."
+  ],
+  [
+   "Exportar, importar, desfer i registre",
+   "«Exporta» baixa el resultat o desa la configuració com a projecte (.json); «Importa» carrega aquest projecte. El projecte desa la configuració, no el vídeo. «Restaura la feina no desada» a Importa recupera la darrera configuració i vídeos de fins a 200 MB. Desfés i Refés (Ctrl+Z, Ctrl+Y) recorren la configuració, Ctrl+S desa el projecte. El registre llista cada acció."
+  ]
+ ]
+}

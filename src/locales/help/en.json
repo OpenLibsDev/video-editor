@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Getting started",
+   "The settings are on the left, the preview on the right (on a phone the preview is on top). Open a video with “Open a video” or drop the file onto the preview: MP4, WebM, MOV, MKV, AVI and other formats. The video is processed on your device by your browser's own codecs and is never uploaded."
+  ],
+  [
+   "Choosing the part",
+   "Drag the two handles under the video to set the start and the end, or type the times (HH:MM:SS.mmm, MM:SS or seconds). “Start here” and “End here” (keys I and O) take the current playback position. “Play the selection” plays from the start and stops at the end; “Whole video” selects everything. All the edits work on the selected part."
+  ],
+  [
+   "Edits and saving",
+   "In “Edits” tick any edits: they all apply together in one pass. “Size” lowers the frame height (a smaller video is never enlarged). “Turn” rotates or mirrors the picture. “Effect” adds black and white, sepia, brightness, contrast, inversion, blur, sharpening or a vignette. “Caption” draws a text over the video. “Speed” changes the tempo from 0.25× to 4× and keeps the voice pitch. “Mute” removes the sound. With no edit, only the selected part is cut. In “Save as” choose “Video” (MP4, WebM or MKV), GIF (an animated picture with its own palette; it takes the turn, the effect, the caption and the speed) or “Audio” (MP3, WAV or OGG; it takes the speed). The preview shows the effect, the caption and the speed at once; the turn and the size show in the result."
+  ],
+  [
+   "Caption",
+   "Choose “Caption”, then type the text and pick the font in the Caption card: bold, italic and the size in percent of the frame height. Set the text color, the position (top, center or bottom) and, if you like, a background under the text and its color. Only TrueType / OpenType fonts can be drawn into the video; you can upload your own font file."
+  ],
+  [
+   "Processing and result",
+   "Press “Process” (Ctrl+Enter). Nothing is downloaded first: the browser's own codecs do the work, often with hardware acceleration. The progress bar shows how far it got; “Cancel” stops it at once. The result appears under the preview, ready to play, with its size; “Download” saves it. If something goes wrong, the message names the reason and the Journal keeps the engine log."
+  ],
+  [
+   "Watermark",
+   "Tick “Watermark”, press “Choose a picture” and choose a picture (a logo with a transparent background works best). Choose the position, the size in % of the frame width and the opacity; the preview shows it at once. It goes into videos and GIFs."
+  ],
+  [
+   "Soundtrack",
+   "Tick “Soundtrack”, press “Choose a sound” and choose a sound file (MP3, WAV, OGG and others, or a video). “New sound” sets its volume; “Video’s own sound” keeps the video’s sound under it (0% replaces it). A longer sound is cut with a short fade. It goes into videos and into “Audio”."
+  ],
+  [
+   "Export, import, undo and journal",
+   "Export downloads the result or saves the settings as a project (.json); Import loads such a project. The project keeps the settings, not the video. “Restore unsaved work” in Import brings back the last settings and videos up to 200 MB. Undo and Redo (Ctrl+Z, Ctrl+Y) step through the settings, Ctrl+S saves the project. The Journal lists every action."
+  ]
+ ]
+}

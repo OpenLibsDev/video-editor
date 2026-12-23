@@ -7,14 +7,16 @@
  *   import VideoEditor from "@openlibsdev/video-editor";
  *   const engine = VideoEditor.createEngine();
  *   const info = await engine.probe(file);                  // { duration, hasAudio, hasVideo, width, height, videoCodec, audioCodec }
- *   const job = { ...VideoEditor.DEFAULTS, op: "gif", in: 1, out: 4 };
+ *   const job = { ...VideoEditor.DEFAULTS, in: 1, out: 4, output: "gif", edits: { text: true, filter: true }, text: "Hi", filter: "sepia" };
  *   const result = await engine.run(file, job, { hasAudio, frameHeight, onProgress, onLog });
  *   // result = { blob, name, mime, ext, plan, codecs: { video, audio } }
  *
- * Operations (OPS): trim, convert (MP4 / WebM / MKV), gif, audio (MP3 / WAV / OGG Opus), speed (0.25–4×, the sound
- * keeps its pitch), resize (never enlarges), rotate / flip, filter (black & white, sepia, brighter, more contrast,
- * invert, blur, sharpen, vignette), text (a caption in any font of font-forge, its size in % of the frame height,
- * with an optional box) and mute. Every operation works on the selected part [in, out] of the clip.
+ * A job is the selected part [in, out] of the clip, any set of edits that all apply together in one pass
+ * (EDITS: resize (never enlarges), rotate / flip, filter (black & white, sepia, brighter, more contrast, invert,
+ * blur, sharpen, vignette), text (a caption in any font of font-forge, its size in % of the frame height, with an
+ * optional box), speed (0.25–4×, the sound keeps its pitch) and mute), and what it is saved as (OUTPUTS): video
+ * (MP4 / WebM / MKV), gif (an animated picture, with every frame edit and the speed) or audio (MP3 / WAV / OGG
+ * Opus, with the speed). A job of version 1.0 with a single "op" is still read (normalize turns it into edits).
  * buildJob() is pure: it only makes the plan of a job (container, codecs wanted, frame changes), so it can be
  * tested without a browser; applyFilter() and stretchAudio() are pure too.
  *
@@ -26,8 +28,8 @@
  *   "mediabunny"           containers + WebCodecs pipeline (MPL-2.0, used unmodified)
  *   "gifenc"               GIF encoder (MIT)
  *   "@breezystack/lamejs"  MP3 encoder (LGPL-3.0), loaded on the first MP3 export only, as a separate module
- *   "@openlibsdev/font-forge"           fonts for captions (registered as browser fonts, so the canvas can draw them)
- *   "@openlibsdev/image-forge"          named colors for the color fields
+ *   "font-forge"           fonts for captions (registered as browser fonts, so the canvas can draw them)
+ *   "image-forge"          named colors for the color fields
  *
  * License: MIT.
  *
@@ -45,13 +47,20 @@ import { GIFEncoder, quantize, applyPalette } from "gifenc";
 import { textFontData } from "@openlibsdev/font-forge";
 import { listNamedColors, namedColorTexts, findNamedColor } from "@openlibsdev/image-forge";
 
-const APP = { name: "Video-Editor", version: "1.0.1", created: "2026-11-14" };
+const APP = { name: "Video-Editor", version: "1.1.0", created: "2026-11-14" };
 
+/* the single operations of version 1.0 (a job with "op" is still read; see EDITS and OUTPUTS) */
 const OPS = {
     trim: { icon: "scissors" }, convert: { icon: "arrow-left-right" }, gif: { icon: "filetype-gif" },
     audio: { icon: "music-note-beamed" }, speed: { icon: "speedometer2" }, resize: { icon: "aspect-ratio" },
     rotate: { icon: "arrow-clockwise" }, filter: { icon: "magic" }, text: { icon: "fonts" }, mute: { icon: "volume-mute" }
 };
+/* the edits of a job (any of them together) and what the result is saved as */
+const EDITS = { resize: { icon: "aspect-ratio" }, rotate: { icon: "arrow-clockwise" }, filter: { icon: "magic" }, text: { icon: "fonts" }, watermark: { icon: "badge-tm" },
+    speed: { icon: "speedometer2" }, mute: { icon: "volume-mute" }, soundtrack: { icon: "music-note-beamed" } };
+const OUTPUTS = { video: { icon: "film" }, gif: { icon: "filetype-gif" }, audio: { icon: "music-note-beamed" } };
+/* which edits matter for each output (the rest are kept in the job but do nothing) */
+const OUTPUT_EDITS = { video: ["resize", "rotate", "filter", "text", "watermark", "speed", "mute", "soundtrack"], gif: ["rotate", "filter", "text", "watermark", "speed"], audio: ["speed", "soundtrack"] };
 const FORMATS = ["mp4", "webm", "mkv"];
 const AUDIO_FORMATS = ["mp3", "wav", "ogg"];
 const GIF_WIDTHS = [320, 480, 640, 800];
@@ -61,18 +70,24 @@ const ROTATIONS = ["cw", "ccw", "180", "hflip", "vflip"];
 /* the frame filters (applyFilter does them on RGBA pixels, the same in every browser) */
 const FILTERS = { gray: "grayscale", sepia: "sepia", bright: "brightness +12%", contrast: "contrast ×1.35", invert: "invert", blur: "blur", sharpen: "sharpen", vignette: "vignette" };
 const TEXT_POSITIONS = ["top", "center", "bottom"];
+/* where the watermark picture goes */
+const WATERMARK_POSITIONS = ["topLeft", "topRight", "bottomLeft", "bottomRight", "center"];
 const MIME = { mp4: "video/mp4", webm: "video/webm", mkv: "video/x-matroska", gif: "image/gif", mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg" };
 /* the codecs wanted per container, best first (Mediabunny names) */
 const VIDEO_CODECS = { mp4: ["avc", "vp9", "av1"], mkv: ["avc", "vp9", "av1"], webm: ["vp8", "vp9", "av1"] };
 const AUDIO_CODECS = { mp4: ["aac", "opus"], mkv: ["aac", "opus"], webm: ["opus"], ogg: ["opus"] };
 
 const DEFAULTS = {
-    op: "trim", in: 0, out: 0,
+    in: 0, out: 0, output: "video",
+    edits: { resize: false, rotate: false, filter: false, text: false, watermark: false, speed: false, mute: false, soundtrack: false },
     format: "mp4", audioFormat: "mp3",
     gifWidth: 480, gifFps: 12,
     speed: 1, height: 720, rotate: "cw", filter: "gray",
     text: "", textFamily: textFontData.defaults.family, textBold: true, textItalic: false, textSize: 8,
-    textColor: "#ffffff", textPos: "bottom", textBox: true, boxColor: "#000000"
+    textColor: "#ffffff", textPos: "bottom", textBox: true, boxColor: "#000000",
+    watermark: "", watermarkPos: "bottomRight", watermarkSize: 20, watermarkOpacity: 0.8,      // the picture (a data URL or an address), % of the frame width
+    soundtrackVolume: 1, originalVolume: 0,                                                   // the new sound and the video's own (0: replaced)
+    soundtrackName: ""                                                                       // the soundtrack file's name (the file itself is given to run)
 };
 
 /* ----- small helpers ----- */
@@ -109,8 +124,17 @@ const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 function normalize(job, duration) {
     const j = Object.assign({}, DEFAULTS, job || {});
     const d = isFinite(duration) && duration > 0 ? duration : Math.max(num(j.out, 0), 0);
+    const edits = {}, from = j.edits && typeof j.edits === "object" ? j.edits : {};
+    Object.keys(EDITS).forEach(function (k) { edits[k] = !!from[k]; });
+    let output = OUTPUTS[j.output] ? j.output : "video";
+    // a job of version 1.0: one operation (also { ...DEFAULTS, op }), when no edit is ticked and no other output asked
+    if (job && OPS[job.op] && !Object.keys(edits).some(function (k) { return edits[k]; }) && output === "video") {
+        if (EDITS[job.op]) edits[job.op] = true;
+        output = job.op === "gif" || job.op === "audio" ? job.op : "video";
+        if (job.op !== "convert" && output === "video") j.format = "mp4";
+    }
     const o = {
-        op: OPS[j.op] ? j.op : DEFAULTS.op,
+        output: output, edits: edits,
         format: pick(j.format, FORMATS, "mp4"), audioFormat: pick(j.audioFormat, AUDIO_FORMATS, "mp3"),
         gifWidth: pick(+j.gifWidth, GIF_WIDTHS, 480), gifFps: pick(+j.gifFps, GIF_FPS, 12),
         speed: clamp(num(j.speed, 1), 0.25, 4), height: pick(+j.height, HEIGHTS, 720),
@@ -119,7 +143,11 @@ function normalize(job, duration) {
         textBold: !!j.textBold, textItalic: !!j.textItalic, textSize: clamp(Math.round(num(j.textSize, 8)), 2, 30),      // % of the frame height
         textColor: /^#[0-9a-f]{6}$/i.test(j.textColor) ? j.textColor : DEFAULTS.textColor,
         textPos: pick(j.textPos, TEXT_POSITIONS, "bottom"), textBox: !!j.textBox,
-        boxColor: /^#[0-9a-f]{6}$/i.test(j.boxColor) ? j.boxColor : DEFAULTS.boxColor
+        boxColor: /^#[0-9a-f]{6}$/i.test(j.boxColor) ? j.boxColor : DEFAULTS.boxColor,
+        watermark: typeof j.watermark === "string" ? j.watermark : "", watermarkPos: pick(j.watermarkPos, WATERMARK_POSITIONS, "bottomRight"),
+        watermarkSize: clamp(Math.round(num(j.watermarkSize, 20)), 5, 60), watermarkOpacity: Math.round(clamp(num(j.watermarkOpacity, 0.8), 0.05, 1) * 100) / 100,
+        soundtrackVolume: Math.round(clamp(num(j.soundtrackVolume, 1), 0, 1) * 100) / 100, originalVolume: Math.round(clamp(num(j.originalVolume, 0), 0, 1) * 100) / 100,
+        soundtrackName: String(j.soundtrackName || "").slice(0, 200)
     };
     let a = clamp(num(j.in, 0), 0, d), b = clamp(num(j.out, d) || d, 0, d);
     if (b - a < 0.1) { if (a + 0.1 <= d) b = a + 0.1; else { a = Math.max(0, d - 0.1); b = d; } }
@@ -127,56 +155,65 @@ function normalize(job, duration) {
     return o;
 }
 
+/* The edits of a job that do something for its output, in the order of EDITS. */
+function activeEdits(job) {
+    const j = normalize(job, job && job.out);
+    return OUTPUT_EDITS[j.output].filter(function (k) { return j.edits[k]; });
+}
+
 /*
  * The plan of a job (pure): what is read, what is written and what happens to every frame and to the sound.
- *   info: { hasAudio, height (source frame), sourceName }
- * -> { op, kind: "convert" | "speed" | "gif" | "audio", container, ext, mime, name, start, end, duration,
- *      video: { codecs, height?, rotate?, flip?, filter?, text? } | null, audio: { codecs } | null, copy?, speed?, gif?, audioFormat? }
- * Throws an Error with .code when the job cannot be done: "noAudio", "noText".
+ *   info: { hasAudio, height (source frame), sourceName, soundtrack (true when a soundtrack file is given to run) }
+ * -> { op, edits, kind: "convert" | "speed" | "gif" | "audio", container, ext, mime, name, start, end, duration,
+ *      video: { codecs, height?, rotate?, flip?, filter?, text?, watermark? } | null, audio: { codecs } | null, copy?, speed?, gif?, audioFormat?,
+ *      mix?: { original, soundtrack } (the volumes, when a soundtrack is added) }
+ * kind "speed" is a video drawn again frame by frame: at another speed or with a soundtrack; gif and audio take the speed too.
+ * Throws an Error with .code when the job cannot be done: "noAudio", "noText", "noWatermark", "noSoundtrack".
  */
 function buildJob(job, info) {
     info = info || {};
     const j = normalize(job, job && job.out);
-    const hasAudio = info.hasAudio !== false;
-    const plan = { op: j.op, kind: "convert", container: "mp4", start: j.in, end: j.out, duration: j.out - j.in, video: { codecs: VIDEO_CODECS.mp4 }, audio: hasAudio ? { codecs: AUDIO_CODECS.mp4 } : null };
+    const on = activeEdits(j), has = function (k) { return on.indexOf(k) >= 0; };
+    if (has("soundtrack") && !info.soundtrack) throw fail("noSoundtrack", "no soundtrack file");
+    const own = info.hasAudio !== false && !has("mute") && (!has("soundtrack") || j.originalVolume > 0);     // the video's own sound is used
+    const hasAudio = own || has("soundtrack");
     const srcH = info.height > 0 ? info.height : 0;
-    switch (j.op) {
-        case "trim": plan.copy = true; break;      // packets are copied where the codecs allow it (fast, no quality loss)
-        case "convert":
-            plan.container = j.format;
-            plan.video.codecs = VIDEO_CODECS[j.format];
-            if (plan.audio) plan.audio.codecs = AUDIO_CODECS[j.format];
-            plan.copy = j.format !== "webm";
-            break;
-        case "gif":
-            plan.kind = "gif"; plan.container = "gif"; plan.gif = { width: j.gifWidth, fps: j.gifFps }; plan.audio = null; plan.video = null;
-            break;
-        case "audio":
-            if (!hasAudio) throw fail("noAudio", "the video has no sound");
-            plan.kind = "audio"; plan.container = j.audioFormat; plan.audioFormat = j.audioFormat; plan.video = null;
-            plan.audio = { codecs: j.audioFormat === "ogg" ? AUDIO_CODECS.ogg : [j.audioFormat === "mp3" ? "mp3" : "pcm-s16"] };
-            break;
-        case "speed":
-            plan.kind = "speed"; plan.speed = j.speed; plan.duration = (j.out - j.in) / j.speed;
-            break;
-        case "resize":
-            plan.video.height = srcH ? Math.min(j.height, srcH) : j.height;   // never enlarges a smaller video
-            if (srcH && plan.video.height === srcH) delete plan.video.height;
-            break;
-        case "rotate":
-            Object.assign(plan.video, { cw: { rotate: 90 }, ccw: { rotate: 270 }, "180": { rotate: 180 }, hflip: { flip: true }, vflip: { rotate: 180, flip: true } }[j.rotate]);
-            break;
-        case "filter": plan.video.filter = j.filter; break;
-        case "text":
-            if (!j.text.trim()) throw fail("noText", "the caption is empty");
-            plan.video.text = { text: j.text, family: j.textFamily, bold: j.textBold, italic: j.textItalic, size: j.textSize,
-                color: j.textColor, pos: j.textPos, box: j.textBox, boxColor: j.boxColor };
-            break;
-        case "mute": plan.audio = null; break;
+    const plan = { op: on.length ? on.join("+") : (j.output === "video" ? "trim" : j.output), edits: on, kind: "convert", container: j.format,
+        start: j.in, end: j.out, duration: j.out - j.in, video: { codecs: VIDEO_CODECS[j.format] }, audio: hasAudio ? { codecs: AUDIO_CODECS[j.format] } : null };
+    if (has("soundtrack")) plan.mix = { original: own ? j.originalVolume : 0, soundtrack: j.soundtrackVolume };
+    if (has("resize")) {
+        plan.video.height = srcH ? Math.min(j.height, srcH) : j.height;   // never enlarges a smaller video
+        if (srcH && plan.video.height === srcH) delete plan.video.height;
+    }
+    if (has("rotate")) Object.assign(plan.video, { cw: { rotate: 90 }, ccw: { rotate: 270 }, "180": { rotate: 180 }, hflip: { flip: true }, vflip: { rotate: 180, flip: true } }[j.rotate]);
+    if (has("filter")) plan.video.filter = j.filter;
+    if (has("text")) {
+        if (!j.text.trim()) throw fail("noText", "the caption is empty");
+        plan.video.text = { text: j.text, family: j.textFamily, bold: j.textBold, italic: j.textItalic, size: j.textSize,
+            color: j.textColor, pos: j.textPos, box: j.textBox, boxColor: j.boxColor };
+    }
+    if (has("watermark")) {
+        if (!j.watermark) throw fail("noWatermark", "no watermark picture");
+        plan.video.watermark = { src: j.watermark, pos: j.watermarkPos, size: j.watermarkSize, opacity: j.watermarkOpacity };
+    }
+    if (has("speed") && j.speed !== 1) { plan.speed = j.speed; plan.duration = (j.out - j.in) / j.speed; }
+    if (j.output === "gif") {
+        plan.kind = "gif"; plan.container = "gif"; plan.gif = { width: j.gifWidth, fps: j.gifFps }; plan.audio = null;
+        delete plan.video.codecs; delete plan.video.height;
+    } else if (j.output === "audio") {
+        if (!hasAudio) throw fail("noAudio", "the video has no sound");
+        if (plan.mix && !own) plan.mix.original = 0;
+        plan.kind = "audio"; plan.container = j.audioFormat; plan.audioFormat = j.audioFormat; plan.video = null;
+        plan.audio = { codecs: j.audioFormat === "ogg" ? AUDIO_CODECS.ogg : [j.audioFormat === "mp3" ? "mp3" : "pcm-s16"] };
+    } else {
+        const v = plan.video;
+        // packets are copied where the codecs allow it (fast, no quality loss) when nothing changes the frames
+        plan.copy = j.format !== "webm" && !v.height && !v.rotate && !v.flip && !v.filter && !v.text && !v.watermark;
+        if (plan.speed || plan.mix) plan.kind = "speed";
     }
     plan.ext = plan.container;
     plan.mime = MIME[plan.ext];
-    plan.name = baseName(info.sourceName) + "_" + j.op + "." + plan.ext;
+    plan.name = baseName(info.sourceName) + "_" + (on.length ? on.join("-") : (j.output === "video" ? "trim" : j.output)) + "." + plan.ext;
     return plan;
 }
 
@@ -282,6 +319,59 @@ function drawCaption(ctx, w, h, t, fontName) {
     ctx.restore();
 }
 
+/* ----- the watermark: a picture in a corner (or the middle) of the frame ----- */
+async function loadWatermark(src) {
+    const blob = await (await fetch(src)).blob();
+    try { return await createImageBitmap(blob); } catch (_) {}
+    // SVG and others createImageBitmap does not take: drawn by an <img> first
+    const url = URL.createObjectURL(blob);
+    try {
+        const img = await new Promise(function (ok, bad) { const i = new Image(); i.onload = function () { ok(i); }; i.onerror = bad; i.src = url; });
+        const w = img.naturalWidth || 512, h = img.naturalHeight || 512, c = new OffscreenCanvas(w, h);
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        return await createImageBitmap(c);
+    } catch (e) { throw fail("badWatermark", "the watermark picture cannot be read"); }
+    finally { URL.revokeObjectURL(url); }
+}
+/* Where the picture goes on a w×h frame: { x, y, w, h } (size: % of the frame width; a margin of 3 % of the shorter side). */
+function watermarkRect(w, h, wm, iw, ih) {
+    const ww = Math.max(2, Math.round(w * wm.size / 100)), hh = Math.max(2, Math.round(ww * ih / Math.max(1, iw))), m = Math.round(Math.min(w, h) * 0.03);
+    const x = /Left$/.test(wm.pos) ? m : /Right$/.test(wm.pos) ? w - ww - m : Math.round((w - ww) / 2);
+    const y = /^top/.test(wm.pos) ? m : /^bottom/.test(wm.pos) ? h - hh - m : Math.round((h - hh) / 2);
+    return { x: x, y: y, w: ww, h: hh };
+}
+function drawWatermark(ctx, w, h, wm, bmp) {
+    const r = watermarkRect(w, h, wm, bmp.width, bmp.height);
+    ctx.save(); ctx.globalAlpha = wm.opacity; ctx.drawImage(bmp, r.x, r.y, r.w, r.h); ctx.restore();
+}
+
+/* ----- sounds put together: each track resampled to one rate, at its volume; a cut soundtrack fades out ----- */
+function resample(c, from, to, length) {
+    if (from === to) { const r = new Float32Array(length); r.set(c.subarray(0, Math.min(length, c.length))); return r; }
+    const r = new Float32Array(length), k = from / to;
+    for (let i = 0; i < length; i++) { const p = i * k, a = Math.floor(p); if (a + 1 >= c.length) { if (a < c.length) r[i] = c[a]; break; } r[i] = c[a] + (c[a + 1] - c[a]) * (p - a); }
+    return r;
+}
+/* tracks: [{ channels, sampleRate, gain, fadeOut }] -> { channels, sampleRate } of `seconds`, at the rate of the first track
+   (mono and stereo mixed together give stereo). */
+function mixAudio(tracks, seconds, sampleRate) {
+    tracks = tracks.filter(function (tr) { return tr && tr.channels && tr.channels.length && tr.gain > 0; });
+    sampleRate = sampleRate || (tracks[0] ? tracks[0].sampleRate : 48000);
+    const len = Math.max(1, Math.round(seconds * sampleRate)), chs = Math.min(2, Math.max.apply(null, [1].concat(tracks.map(function (tr) { return tr.channels.length; }))));
+    const out = Array.from({ length: chs }, function () { return new Float32Array(len); });
+    tracks.forEach(function (tr) {
+        const parts = tr.channels.map(function (c) { return resample(c, tr.sampleRate, sampleRate, len); });
+        const have = Math.min(len, Math.round(tr.channels[0].length * sampleRate / tr.sampleRate));
+        const fade = tr.fadeOut && tr.channels[0].length * sampleRate / tr.sampleRate > len + 1 ? Math.min(len, Math.round(sampleRate * 0.5)) : 0;
+        for (let c = 0; c < chs; c++) {
+            const src = parts[Math.min(c, parts.length - 1)], dst = out[c];
+            for (let i = 0; i < have; i++) dst[i] += src[i] * tr.gain * (fade && i > len - fade ? (len - i) / fade : 1);
+        }
+    });
+    out.forEach(function (c) { for (let i = 0; i < len; i++) c[i] = clamp(c[i], -1, 1); });
+    return { channels: out, sampleRate: sampleRate };
+}
+
 /* ----- files written by the module itself ----- */
 function wavBlob(channels, sampleRate) {
     const n = channels[0].length, chs = channels.length, buf = new ArrayBuffer(44 + n * chs * 2), v = new DataView(buf);
@@ -359,15 +449,49 @@ function createEngine() {
     /* frame changes (filter, caption) drawn on a canvas, for Conversion's video.process */
     async function frameProcessor(plan) {
         const v = plan.video || {};
-        if (!v.filter && !v.text) return null;
+        if (!v.filter && !v.text && !v.watermark) return null;
         const font = v.text ? (await fontFor(v.text.family, v.text.bold, v.text.italic)).name : "";
+        const mark = v.watermark ? await loadWatermark(v.watermark.src) : null;
         let canvas = null, ctx = null;
         return function (sample) {
             const w = sample.displayWidth, h = sample.displayHeight;
             if (!canvas || canvas.width !== w || canvas.height !== h) { canvas = new OffscreenCanvas(w, h); ctx = canvas.getContext("2d", { willReadFrequently: !!v.filter }); }
             sample.draw(ctx, 0, 0, w, h);
             if (v.filter) { const img = ctx.getImageData(0, 0, w, h); applyFilter(img, v.filter); ctx.putImageData(img, 0, 0); }
+            if (mark) drawWatermark(ctx, w, h, v.watermark, mark);
             if (v.text) drawCaption(ctx, w, h, v.text, font);
+            return canvas;
+        };
+    }
+
+    /* the size of the result: turned by the rotation, then scaled to a height (resize) or to a width (GIF) */
+    function geometry(sw, sh, v, width) {
+        const turned = v && (v.rotate === 90 || v.rotate === 270), bw = turned ? sh : sw, bh = turned ? sw : sh;
+        let ow = bw, oh = bh;
+        if (width) { ow = Math.max(2, Math.round(width)); oh = Math.max(2, Math.round(bh * ow / bw)); }   // the width chosen, as for "resize" (larger too)
+        else if (v && v.height) { oh = v.height; ow = even(bw * oh / bh); }
+        else { ow = even(bw); oh = even(bh); }
+        return { w: ow, h: oh, dw: turned ? oh : ow, dh: turned ? ow : oh };
+    }
+    /* draws one frame turned, flipped and scaled to g, then the filter and the caption: paint(ctx, w, h) draws the
+       source frame at (0, 0, w, h) */
+    async function frameRenderer(plan, g) {
+        const v = plan.video || {}, canvas = new OffscreenCanvas(g.w, g.h);
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        const font = v.text ? (await fontFor(v.text.family, v.text.bold, v.text.italic)).name : "";
+        const mark = v.watermark ? await loadWatermark(v.watermark.src) : null;
+        return function (paint) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, g.w, g.h);
+            if (v.flip) { ctx.translate(g.w, 0); ctx.scale(-1, 1); }
+            if (v.rotate === 90) { ctx.translate(g.w, 0); ctx.rotate(Math.PI / 2); }
+            else if (v.rotate === 270) { ctx.translate(0, g.h); ctx.rotate(-Math.PI / 2); }
+            else if (v.rotate === 180) { ctx.translate(g.w, g.h); ctx.rotate(Math.PI); }
+            paint(ctx, g.dw, g.dh);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            if (v.filter) { const img = ctx.getImageData(0, 0, g.w, g.h); applyFilter(img, v.filter); ctx.putImageData(img, 0, 0); }
+            if (mark) drawWatermark(ctx, g.w, g.h, v.watermark, mark);
+            if (v.text) drawCaption(ctx, g.w, g.h, v.text, font);
             return canvas;
         };
     }
@@ -441,9 +565,24 @@ function createEngine() {
         return b;
     }
 
+    /* the sound of the result: the video's own (at the job's speed) and the soundtrack (opts.soundtrack), mixed; null: none */
+    async function composeSound(file, plan, opts, onProgress) {
+        const ownGain = plan.mix ? plan.mix.original : 1;
+        let own = null;
+        if (ownGain > 0 && opts.hasAudio !== false) {
+            own = await readAudio(file, plan.start, plan.end, onProgress);
+            if (own && plan.speed) own.channels = stretchAudio(own.channels, own.sampleRate, plan.speed);
+        }
+        if (!plan.mix) return own;
+        const track = await readAudio(opts.soundtrack, 0, plan.duration);
+        if (!track) throw fail("noSoundtrack", "the soundtrack file has no sound");
+        if (opts.onLog) opts.onLog("soundtrack: " + track.channels.length + " ch, " + track.sampleRate + " Hz, " + Math.round(plan.mix.soundtrack * 100) + "%" + (own ? " + own sound " + Math.round(ownGain * 100) + "%" : ""));
+        return mixAudio([own && Object.assign(own, { gain: ownGain }), Object.assign(track, { gain: plan.mix.soundtrack, fadeOut: true })], plan.duration, own ? own.sampleRate : track.sampleRate);
+    }
+
     async function runAudio(file, plan, opts) {
         const pr = opts.onProgress || function () {};
-        const a = await readAudio(file, plan.start, plan.end, function (p) { pr(p * 0.6); });
+        const a = await composeSound(file, plan, opts, function (p) { pr(p * 0.6); });
         if (!a) throw fail("noAudio", "the video has no sound");
         if (opts.onLog) opts.onLog("audio: " + a.channels.length + " ch, " + a.sampleRate + " Hz, " + (a.channels[0].length / a.sampleRate).toFixed(3) + " s -> " + plan.audioFormat);
         if (plan.audioFormat === "wav") { pr(1); return { blob: wavBlob(a.channels, a.sampleRate), codecs: { video: null, audio: "pcm-s16" } }; }
@@ -462,20 +601,21 @@ function createEngine() {
         try {
             const vt = await input.getPrimaryVideoTrack();
             if (!vt) throw fail("noVideo", "the file has no picture");
-            const sw = await vt.getDisplayWidth(), sh = await vt.getDisplayHeight();
-            const w = Math.max(2, Math.min(plan.gif.width, sw) & ~1), h = Math.max(2, Math.round(sh * w / sw));
-            const sink = new CanvasSink(vt, { width: w, height: h, fit: "fill", poolSize: 1 });
-            const step = 1 / plan.gif.fps, times = [];
+            const g = geometry(await vt.getDisplayWidth(), await vt.getDisplayHeight(), plan.video, plan.gif.width);
+            const render = await frameRenderer(plan, g);
+            const sink = new CanvasSink(vt, { width: g.dw, height: g.dh, fit: "fill", poolSize: 1 });
+            const speed = plan.speed || 1, step = speed / plan.gif.fps, times = [];
             for (let t = plan.start; t < plan.end - 1e-6; t += step) times.push(t);
             const gif = GIFEncoder(), delay = Math.round(1000 / plan.gif.fps);
             let i = 0;
-            if (opts.onLog) opts.onLog("gif: " + w + "×" + h + ", " + plan.gif.fps + " fps, " + times.length + " frames");
+            if (opts.onLog) opts.onLog("gif: " + g.w + "×" + g.h + ", " + plan.gif.fps + " fps, " + times.length + " frames" + (plan.edits.length ? ", " + plan.edits.join(" + ") : ""));
             for await (const c of sink.canvasesAtTimestamps(times)) {
                 check();
                 if (c) {
-                    const rgba = c.canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+                    const out = render(function (ctx, w, h) { ctx.drawImage(c.canvas, 0, 0, w, h); });
+                    const rgba = out.getContext("2d").getImageData(0, 0, g.w, g.h).data;
                     const palette = quantize(rgba, 256, { format: "rgb565" }), index = applyPalette(rgba, palette, "rgb565");
-                    gif.writeFrame(index, w, h, { palette: palette, delay: delay, repeat: 0 });
+                    gif.writeFrame(index, g.w, g.h, { palette: palette, delay: delay, repeat: 0 });
                 }
                 i++; if (opts.onProgress) opts.onProgress(i / times.length);
             }
@@ -484,35 +624,38 @@ function createEngine() {
         } finally { try { input.dispose(); } catch (_) {} }
     }
 
+    /* a video at another speed: every frame drawn again (with the other edits), the sound stretched with its pitch kept */
     async function runSpeed(file, plan, opts) {
         const pr = opts.onProgress || function () {};
         const input = open(file), target = new BufferTarget();
         try {
             const vt = await input.getPrimaryVideoTrack();
             if (!vt) throw fail("noVideo", "the file has no picture");
-            const w = await vt.getDisplayWidth(), h = await vt.getDisplayHeight();
-            const output = new Output({ format: outputFormat("mp4"), target: target });
-            const vcodec = await videoCodec(plan.video.codecs, w, h);
+            const g = geometry(await vt.getDisplayWidth(), await vt.getDisplayHeight(), plan.video, 0);
+            const render = await frameRenderer(plan, g);
+            const output = new Output({ format: outputFormat(plan.container), target: target });
+            const vcodec = await videoCodec(plan.video.codecs, g.w, g.h);
             const vsrc = new VideoSampleSource({ codec: vcodec, quality: QUALITY_HIGH });
             output.addVideoTrack(vsrc);
             let asrc = null, acodec = null, sound = null;
             if (plan.audio) {
-                sound = await readAudio(file, plan.start, plan.end);
+                sound = await composeSound(file, plan, opts);
                 if (sound) {
                     acodec = await audioCodec(plan.audio.codecs, sound.channels.length, sound.sampleRate);
                     if (acodec) { asrc = new AudioBufferSource({ codec: acodec, bitrate: 160000 }); output.addAudioTrack(asrc); }
                 }
             }
-            if (opts.onLog) opts.onLog("speed ×" + plan.speed + ": MP4, " + vcodec + " + " + (acodec || "no sound") + ", " + w + "×" + h);
+            if (opts.onLog) opts.onLog(plan.op + ": " + plan.container.toUpperCase() + ", " + vcodec + " + " + (acodec || "no sound") + ", " + g.w + "×" + g.h);
             await output.start();
-            if (asrc) await asrc.add(audioBuffer(stretchAudio(sound.channels, sound.sampleRate, plan.speed), sound.sampleRate));
-            const canvas = new OffscreenCanvas(w, h), ctx = canvas.getContext("2d"), sink = new VideoSampleSink(vt);
+            if (asrc) await asrc.add(audioBuffer(sound.channels, sound.sampleRate));
+            const speed = plan.speed || 1;
+            const sink = new VideoSampleSink(vt);
             for await (const s of sink.samples(plan.start, plan.end)) {
                 try {
                     check();
-                    const t = (Math.max(plan.start, s.timestamp) - plan.start) / plan.speed;
-                    s.draw(ctx, 0, 0, w, h);
-                    const out = new VideoSample(canvas, { timestamp: t, duration: s.duration / plan.speed });
+                    const t = (Math.max(plan.start, s.timestamp) - plan.start) / speed;
+                    const canvas = render(function (ctx, w, h) { s.draw(ctx, 0, 0, w, h); });
+                    const out = new VideoSample(canvas, { timestamp: t, duration: s.duration / speed });
                     await vsrc.add(out); out.close();
                     pr(clamp((s.timestamp - plan.start) / (plan.end - plan.start), 0, 1));
                 } finally { s.close(); }
@@ -525,7 +668,7 @@ function createEngine() {
     async function run(file, job, opts) {
         opts = opts || {};
         cancelled = false;
-        const plan = buildJob(job, { hasAudio: opts.hasAudio !== false, height: opts.frameHeight || 0, sourceName: file.name });
+        const plan = buildJob(job, { hasAudio: opts.hasAudio !== false, height: opts.frameHeight || 0, sourceName: file.name, soundtrack: !!opts.soundtrack });
         try {
             const r = await ({ convert: runConvert, gif: runGif, audio: runAudio, speed: runSpeed })[plan.kind](file, plan, opts);
             check();
@@ -545,13 +688,13 @@ function createEngine() {
 }
 
 const VideoEditor = {
-    APP, OPS, FORMATS, AUDIO_FORMATS, GIF_WIDTHS, GIF_FPS, HEIGHTS, ROTATIONS, FILTERS, TEXT_POSITIONS, MIME, DEFAULTS, VIDEO_CODECS, AUDIO_CODECS,
-    timecode, parseTimecode, sizeText, normalize, buildJob, applyFilter, stretchAudio, baseName, extOf, createEngine,
+    APP, OPS, EDITS, OUTPUTS, OUTPUT_EDITS, FORMATS, AUDIO_FORMATS, GIF_WIDTHS, GIF_FPS, HEIGHTS, ROTATIONS, FILTERS, TEXT_POSITIONS, WATERMARK_POSITIONS, MIME, DEFAULTS, VIDEO_CODECS, AUDIO_CODECS,
+    timecode, parseTimecode, sizeText, normalize, activeEdits, buildJob, applyFilter, stretchAudio, mixAudio, watermarkRect, baseName, extOf, createEngine,
     captionFamilies, captionTextFontData, fontFor, textFontData, listNamedColors, namedColorTexts, findNamedColor
 };
 export default VideoEditor;
 export {
-    APP, OPS, FORMATS, AUDIO_FORMATS, GIF_WIDTHS, GIF_FPS, HEIGHTS, ROTATIONS, FILTERS, TEXT_POSITIONS, MIME, DEFAULTS, VIDEO_CODECS, AUDIO_CODECS,
-    timecode, parseTimecode, sizeText, normalize, buildJob, applyFilter, stretchAudio, baseName, extOf, createEngine,
+    APP, OPS, EDITS, OUTPUTS, OUTPUT_EDITS, FORMATS, AUDIO_FORMATS, GIF_WIDTHS, GIF_FPS, HEIGHTS, ROTATIONS, FILTERS, TEXT_POSITIONS, WATERMARK_POSITIONS, MIME, DEFAULTS, VIDEO_CODECS, AUDIO_CODECS,
+    timecode, parseTimecode, sizeText, normalize, activeEdits, buildJob, applyFilter, stretchAudio, mixAudio, watermarkRect, baseName, extOf, createEngine,
     captionFamilies, captionTextFontData, fontFor, textFontData, listNamedColors, namedColorTexts, findNamedColor
 };

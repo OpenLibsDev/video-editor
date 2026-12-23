@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/video-editor",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Video editing in the browser on WebCodecs: trim, convert to MP4, WebM or MKV, make a GIF, extract the sound, change speed, size, rotation, apply filters and add captions. The file never leaves the computer and no codec is downloaded.",
   "type": "module",
   "main": "./src/video-editor.js",
@@ -10,11 +10,19 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./src/video-editor.js"
-    }
+    },
+    "./ui": {
+      "types": "./ui.d.ts",
+      "import": "./src/video-editor_ui.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "demo",
     "index.d.ts",
+    "ui.d.ts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -26,12 +34,17 @@
     "openlibs",
     "esm",
     "browser",
+    "bootstrap",
+    "i18n",
     "video",
     "editor"
   ],
   "license": "MIT",
-  "author": "OpenLibsDev",
-  "homepage": "https://openlibs.dev/en/app/video-editor/",
+  "author": {
+    "name": "OpenLibs",
+    "url": "https://openlibs.dev"
+  },
+  "homepage": "https://openlibs.dev/en/lib/video-editor/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OpenLibsDev/video-editor.git"
@@ -41,9 +54,17 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
-    "@openlibsdev/font-forge": "^1.0.1",
-    "@openlibsdev/image-forge": "^1.0.0",
+    "@openlibsdev/font-forge": "^1.1.0",
+    "@openlibsdev/image-forge": "^1.1.0",
     "gifenc": "^1.0.3",
     "mediabunny": "^1.66.0"
+  },
+  "peerDependencies": {
+    "@openlibsdev/app-kit": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@openlibsdev/app-kit": {
+      "optional": true
+    }
   }
 }

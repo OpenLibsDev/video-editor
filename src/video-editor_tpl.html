@@ -1,0 +1,231 @@
+<!--
+  video-editor_tpl.html — the template of the video editor: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  video-editor_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Texts: data-i18n keys of locales/<lang>.json. A block of the same name in the page (video-editor.html) replaces the block here.
+-->
+
+<template data-block="result">
+  <div id="emptyState" class="ve-drop border border-2 rounded-3 text-center p-5">
+    <i class="bi bi-cloud-arrow-up display-5 text-primary" aria-hidden="true"></i>
+    <div class="fs-5 fw-semibold mt-2" data-i18n="empty.title">Drop a video here or choose a file</div>
+    <div class="small text-secondary mb-3" data-i18n="empty.formats">MP4, WebM, MOV, MKV, AVI and other formats</div>
+    <button type="button" class="btn btn-primary" id="emptyOpenBtn"><i class="bi bi-folder2-open me-1"></i><span data-i18n="btn.open">Open a video</span></button>
+    <div class="small text-secondary mt-3"><i class="bi bi-shield-lock me-1"></i><span data-i18n="empty.private">The video is processed on your device and is not uploaded anywhere.</span></div>
+  </div>
+  <div id="editorState" class="d-none">
+    <div class="ve-stage position-relative">
+      <video id="preview" class="ve-video w-100 rounded bg-black d-block" controls playsinline preload="metadata"></video>
+      <div class="ve-vig d-none" id="vigPrev" aria-hidden="true"></div>
+      <div class="ve-cap d-none" id="capPrev" aria-hidden="true"><span></span></div>
+      <img class="ve-wm d-none" id="wmPrev" alt="" aria-hidden="true">
+    </div>
+    <div class="small text-secondary mt-2 d-none" id="previewNote" data-i18n="hint.previewRot">Turn and size show only in the result.</div>
+    <div class="ve-timeline mt-3" id="timeline">
+      <div class="ve-track"><div class="ve-region" id="tlRegion"></div></div>
+      <div class="ve-playhead" id="tlPlayhead"></div>
+      <input type="range" id="rIn" class="ve-range" min="0" max="1" step="0.01" data-i18n-title="lbl.in" title="Start">
+      <input type="range" id="rOut" class="ve-range" min="0" max="1" step="0.01" data-i18n-title="lbl.out" title="End">
+    </div>
+    <!-- start, length, end; on a phone the start and the end side by side (the whole time fits) and the length under them;
+         in a very narrow window all three one under the other (video-editor.css) -->
+    <div class="row g-2 align-items-end mt-1 ve-trim">
+      <div class="col-6 col-sm-4">
+        <label class="form-label small mb-1" for="tcIn" data-i18n="lbl.in">Start</label>
+        <input type="text" id="tcIn" class="form-control form-control-sm ve-tc" inputmode="decimal" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="col-12 col-sm-4 order-last order-sm-0 d-flex flex-sm-column justify-content-center align-items-baseline align-items-sm-center column-gap-2 text-center">
+        <div class="small text-secondary mb-0 mb-sm-1" data-i18n="lbl.length">Length</div>
+        <div class="fw-semibold ve-tc" id="tcDur">00:00:00.000</div>
+      </div>
+      <div class="col-6 col-sm-4">
+        <label class="form-label small mb-1" for="tcOut" data-i18n="lbl.out">End</label>
+        <input type="text" id="tcOut" class="form-control form-control-sm ve-tc" inputmode="decimal" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-sm btn-outline-secondary" type="button" id="setIn"><i class="bi bi-box-arrow-in-left me-1"></i><span data-i18n="btn.setIn">Start here</span></button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" id="setOut"><i class="bi bi-box-arrow-in-right me-1"></i><span data-i18n="btn.setOut">End here</span></button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" id="playSel"><i class="bi bi-play-circle me-1"></i><span data-i18n="btn.playSel">Play the selection</span></button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" id="wholeBtn"><i class="bi bi-arrows-expand-vertical me-1"></i><span data-i18n="btn.whole">Whole video</span></button>
+    </div>
+    <div id="resultBlock" class="d-none border-top mt-3 pt-3">
+      <div class="fw-semibold mb-2"><i class="bi bi-check2-circle text-success me-1"></i><span data-i18n="result.title">Result</span></div>
+      <div id="resultMedia" class="mb-2"></div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="small text-secondary text-break"><span id="resultName"></span> · <span id="resultSize" class="ve-tc"></span></div>
+        <button type="button" class="btn btn-primary btn-sm" id="downloadBtn"><i class="bi bi-download me-1"></i><span data-i18n="btn.download">Download</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="veStatus" class="alert py-2 px-3 small mt-3 mb-0 d-none" role="status"></div>
+
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-film" aria-hidden="true"></i><span data-i18n="cardSource">Video</span></summary>
+    <div class="ol-sec-body">
+      <div id="fileInfo" class="mb-3"></div>
+      <div class="small text-secondary mb-3 d-none" id="probeNote"><span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span><span data-i18n="file.probing">Reading the video…</span></div>
+      <button type="button" class="btn btn-outline-primary w-100" id="openBtn"><i class="bi bi-folder2-open me-1"></i><span data-i18n="btn.open">Open a video</span></button>
+      <input type="file" id="fileInput" accept="video/*,.mkv,.mov,.avi,.ts,.m4v,.3gp,.wmv,.flv,.mpg,.mpeg" class="d-none">
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-sliders" aria-hidden="true"></i><span data-i18n="cardOp">Edits</span></summary>
+    <div class="ol-sec-body">
+      <div class="small text-secondary mb-2" data-i18n="hint.edits">Tick one or more edits: they all apply together to the selected part.</div>
+      <div class="row row-cols-2 row-cols-sm-3 g-2 mb-3" id="editGrid" role="group"></div>
+      <div class="vstack gap-2" id="editOpts">
+        <div data-edit="resize" class="border rounded p-3 bg-body-tertiary d-none">
+          <label class="form-label small mb-1" for="height" data-i18n="lbl.height">Frame height</label>
+          <select id="height" data-key="height" class="form-select form-select-sm"></select>
+          <div class="small text-secondary mt-1" data-i18n="hint.resize">A smaller video is never enlarged.</div>
+        </div>
+        <div data-edit="rotate" class="border rounded p-3 bg-body-tertiary d-none">
+          <label class="form-label small mb-1" for="rotate" data-i18n="lbl.rotate">Turn</label>
+          <select id="rotate" data-key="rotate" class="form-select form-select-sm"></select>
+        </div>
+        <div data-edit="filter" class="border rounded p-3 bg-body-tertiary d-none">
+          <label class="form-label small mb-1" for="filter" data-i18n="lbl.filter">Effect</label>
+          <select id="filter" data-key="filter" class="form-select form-select-sm"></select>
+        </div>
+        <div data-edit="watermark" class="border rounded p-3 bg-body-tertiary d-none">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img id="wmThumb" class="ve-thumb d-none" alt="">
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="wmBtn"><i class="bi bi-image me-1" aria-hidden="true"></i><span data-i18n="btn.wmPick">Choose a picture</span></button>
+            <input type="file" id="wmFile" accept="image/*,.svg,.heic,.heif,.avif" class="d-none">
+          </div>
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label small mb-1" for="watermarkPos" data-i18n="lbl.wmPos">Position</label>
+              <select id="watermarkPos" data-key="watermarkPos" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label small mb-1 d-flex justify-content-between" for="watermarkSize"><span data-i18n="lbl.wmSize">Size</span><output id="wmSizeOut" class="ve-tc"></output></label>
+              <input type="range" id="watermarkSize" data-key="watermarkSize" class="form-range" min="5" max="60" step="1">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label small mb-1 d-flex justify-content-between" for="watermarkOpacity"><span data-i18n="lbl.wmOpacity">Opacity</span><output id="wmOpacityOut" class="ve-tc"></output></label>
+              <input type="range" id="watermarkOpacity" data-key="watermarkOpacity" class="form-range" min="0.05" max="1" step="0.05">
+            </div>
+          </div>
+        </div>
+        <div data-edit="speed" class="border rounded p-3 bg-body-tertiary d-none">
+          <label class="form-label small mb-1 d-flex justify-content-between" for="speed"><span data-i18n="lbl.speed">Speed</span><output id="speedOut" class="ve-tc"></output></label>
+          <input type="range" id="speed" data-key="speed" class="form-range" min="0.25" max="4" step="0.25">
+          <div class="d-flex justify-content-between small text-secondary"><span>0.25×</span><span>1×</span><span>4×</span></div>
+        </div>
+        <div data-edit="soundtrack" class="border rounded p-3 bg-body-tertiary d-none">
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="stBtn"><i class="bi bi-music-note-beamed me-1" aria-hidden="true"></i><span data-i18n="btn.stPick">Choose a sound</span></button>
+            <input type="file" id="stFile" accept="audio/*,video/*,.mp3,.wav,.ogg,.opus,.m4a,.aac,.flac,.webm" class="d-none">
+            <span class="small text-break" id="stName"></span>
+          </div>
+          <div class="row g-2">
+            <div class="col-12 col-sm-6">
+              <label class="form-label small mb-1 d-flex justify-content-between" for="soundtrackVolume"><span data-i18n="lbl.stVolume">New sound</span><output id="stVolOut" class="ve-tc"></output></label>
+              <input type="range" id="soundtrackVolume" data-key="soundtrackVolume" class="form-range" min="0" max="1" step="0.05">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label small mb-1 d-flex justify-content-between" for="originalVolume"><span data-i18n="lbl.origVolume">Video’s own sound</span><output id="origVolOut" class="ve-tc"></output></label>
+              <input type="range" id="originalVolume" data-key="originalVolume" class="form-range" min="0" max="1" step="0.05">
+            </div>
+          </div>
+          <div class="small text-secondary mt-1" data-i18n="hint.soundtrack">At 0% the video’s own sound is replaced. A longer sound is cut with a short fade; a shorter one ends early.</div>
+        </div>
+        <div data-edit="text" class="small text-secondary d-none" data-i18n="hint.text">Type the caption and choose its font in the Caption card.</div>
+      </div>
+      <div class="small text-secondary mt-2 d-none" id="editNote"></div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-box-arrow-down" aria-hidden="true"></i><span data-i18n="cardOutput">Save as</span></summary>
+    <div class="ol-sec-body">
+      <div class="row row-cols-2 row-cols-sm-3 g-2 mb-3" id="outGrid" role="radiogroup"></div>
+      <div class="border rounded p-3 bg-body-tertiary">
+        <div data-out="video" class="row g-2">
+          <div class="col-12">
+            <label class="form-label small mb-1" for="format" data-i18n="lbl.format">Format</label>
+            <select id="format" data-key="format" class="form-select form-select-sm"></select>
+          </div>
+        </div>
+        <div data-out="gif" class="row g-2">
+          <div class="col-12 col-sm-6">
+            <label class="form-label small mb-1" for="gifWidth" data-i18n="lbl.gifWidth">Width</label>
+            <select id="gifWidth" data-key="gifWidth" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label small mb-1" for="gifFps" data-i18n="lbl.gifFps">Frames per second</label>
+            <select id="gifFps" data-key="gifFps" class="form-select form-select-sm"></select>
+          </div>
+        </div>
+        <div data-out="audio" class="row g-2">
+          <div class="col-12">
+            <label class="form-label small mb-1" for="audioFormat" data-i18n="lbl.audioFormat">Audio format</label>
+            <select id="audioFormat" data-key="audioFormat" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-12"><div class="alert alert-warning py-2 px-3 small mb-0 d-none" id="audioWarn" data-i18n="err.noAudio">This video has no sound, so there is nothing to save as audio.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec d-none" id="captionCard" open>
+    <summary><i class="bi bi-fonts" aria-hidden="true"></i><span data-i18n="cardCaption">Caption</span></summary>
+    <div class="ol-sec-body">
+
+      <div id="captionTextFont"></div>
+      <div id="captionExtra">
+        <div class="row g-2">
+          <div class="col-12 col-sm-6">
+            <label class="form-label small mb-1" for="textColor" data-i18n="lbl.textColor">Text color</label>
+            <input id="textColor" data-key="textColor" type="color" class="form-control form-control-color">
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label small mb-1" for="textPos" data-i18n="lbl.textPos">Position</label>
+            <select id="textPos" data-key="textPos" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-12">
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="textBox" data-key="textBox"><label class="form-check-label small" for="textBox" data-i18n="lbl.textBox">Background under the text</label></div>
+          </div>
+          <div class="col-12 col-sm-6" id="boxColorWrap">
+            <label class="form-label small mb-1" for="boxColor" data-i18n="lbl.boxColor">Background color</label>
+            <input id="boxColor" data-key="boxColor" type="color" class="form-control form-control-color">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-gear" aria-hidden="true"></i><span data-i18n="cardRun">Processing</span></summary>
+    <div class="ol-sec-body">
+      <button type="button" class="btn btn-primary w-100 py-2 fw-semibold" id="runBtn" disabled><i class="bi bi-play-fill me-1"></i><span data-i18n="btn.run">Process</span></button>
+      <button type="button" class="btn btn-outline-danger w-100 py-2 d-none" id="cancelBtn"><i class="bi bi-stop-fill me-1"></i><span data-i18n="btn.cancel">Cancel</span></button>
+      <div class="form-text text-center" data-i18n="hint.engine">Processing uses your browser's own codecs: nothing extra to download.</div>
+      <div id="progressWrap" class="mt-3 d-none">
+        <div class="d-flex justify-content-between small mb-1"><span id="progressLabel"></span><span id="progressPct" class="ve-tc">0%</span></div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+
+    </div>
+  </details>
+</template>
+
+<template data-block="export-body">
+  <p class="text-secondary small" data-i18n="exportDesc">Download the processed file or save the settings as a project.</p>
+  <div class="d-grid gap-2">
+    <button type="button" class="btn btn-outline-primary text-start" id="exportResultBtn" disabled><i class="bi bi-download me-2"></i><span data-i18n="btn.downloadResult">Download the result</span></button>
+    <button type="button" class="btn btn-primary" id="exportSaveBtn" data-bs-dismiss="modal"><i class="bi bi-save me-1"></i><span data-i18n="exportSave">Save project (.json)</span></button>
+  </div>
+
+</template>
+
+<!-- the video engine's own log, in the Journal window -->
+<template data-block="journal-extra">
+  <div id="jrnExtra" class="mt-3"><details><summary class="small text-secondary" data-i18n="j.ffmpeg">Engine log</summary><pre id="ffmpegLog" class="small bg-body-tertiary border rounded p-2 mt-2 mb-0 overflow-auto"></pre></details></div>
+</template>

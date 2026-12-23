@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Fyrstu skref",
+   "Stillingarnar eru vinstra megin og forskoðunin hægra megin (í síma er forskoðunin efst). Opnaðu myndband með „Opna myndband“ eða slepptu skránni á forskoðunina: MP4, WebM, MOV, MKV, AVI og fleiri snið. Myndskeiðið er unnið í tækinu þínu með innbyggðum kóðurum vafrans og er aldrei sent neitt."
+  ],
+  [
+   "Velja kafla",
+   "Dragðu handföngin tvö undir myndbandinu til að ákveða upphaf og endi, eða sláðu inn tímana (KK:MM:SS.mmm, MM:SS eða sekúndur). „Upphaf hér“ og „Endir hér“ (lyklar I og O) taka núverandi stöðu. „Spila valið“ spilar frá upphafi og stöðvar við endann; „Allt myndbandið“ velur allt. Allar breytingar vinna á valda kaflanum."
+  ],
+  [
+   "Breytingar og vistun",
+   "Í „Breytingar“ hakið við þær breytingar sem þið viljið: þær gilda allar saman í einni umferð. „Stærð“ lækkar hæð rammans (minna myndband er aldrei stækkað). „Snúa“ snýr eða speglar myndinni. „Áhrif“ gerir myndina svarthvíta, í sepíu, bjartari, með meiri birtuskilum, umsnúna, óskýra, skarpari eða bætir við skyggingu í hornum. „Skjátexti“ teiknar texta yfir myndbandið. „Hraði“ breytir hraðanum frá 0,25× upp í 4× og heldur tónhæð raddarinnar. „Þagga“ fjarlægir hljóðið. Án breytinga er aðeins valinn kafli klipptur. Í „Vista sem“ veljið „Myndband“ (MP4, WebM eða MKV), GIF (hreyfimynd með eigin litaspjaldi; tekur snúning, áhrif, skjátexta og hraða) eða „Hljóð“ (MP3, WAV eða OGG; með hraðanum). Forskoðunin sýnir strax áhrif, skjátexta og hraða; snúningur og stærð sjást í niðurstöðunni."
+  ],
+  [
+   "Texti",
+   "Veldu „Texti“, sláðu inn textann og veldu letur í spjaldinu „Texti“: feitletrað, skáletrað og stærð í prósentum af hæð rammans. Stilltu lit textans, staðsetningu (efst, fyrir miðju eða neðst) og ef þú vilt bakgrunn undir textanum og lit hans. Aðeins TrueType / OpenType letur er hægt að teikna í myndbandið; þú getur hlaðið upp eigin leturskrá."
+  ],
+  [
+   "Vinnsla og niðurstaða",
+   "Ýttu á „Vinna“ (Ctrl+Enter). Ekkert er sótt fyrst: innbyggðir kóðarar vafrans vinna verkið, oft með vélbúnaðarhröðun. Stikan sýnir framvinduna; „Hætta við“ stöðvar strax. Niðurstaðan birtist undir forskoðuninni, tilbúin til spilunar, með stærð sinni; „Sækja“ vistar hana. Ef eitthvað fer úrskeiðis segja skilaboðin ástæðuna og Dagbókin geymir vélarskrána."
+  ],
+  [
+   "Vatnsmerki",
+   "Hakið við „Vatnsmerki“, ýtið á „Velja mynd“ og veljið mynd (best er merki með gegnsæjum bakgrunni). Veljið staðsetningu, stærð í % af breidd rammans og ógegnsæi; forskoðunin sýnir það strax. Það fer í myndskeið og GIF."
+  ],
+  [
+   "Hljóðrás",
+   "Hakið við „Hljóðrás“, ýtið á „Velja hljóð“ og veljið hljóðskrá (MP3, WAV, OGG og fleiri, eða myndskeið). „Nýtt hljóð“ stillir styrk hennar; „Eigið hljóð myndbandsins“ heldur hljóði myndskeiðsins undir (0% kemur í stað þess). Lengra hljóð er stytt með stuttri deyfingu. Hún fer í myndskeið og í „Hljóð“."
+  ],
+  [
+   "Útflutningur, innflutningur, afturkalla og atvikaskrá",
+   "„Flytja út“ sækir niðurstöðuna eða vistar stillingarnar sem verkefni (.json); „Flytja inn“ hleður slíku verkefni. Verkefnið geymir stillingarnar, ekki myndbandið. „Endurheimta óvistaða vinnu“ í Flytja inn sækir síðustu stillingar og myndbönd allt að 200 MB. Afturkalla og Endurtaka (Ctrl+Z, Ctrl+Y) fara um stillingarnar, Ctrl+S vistar verkefnið. Atvikaskráin listar hverja aðgerð."
+  ]
+ ]
+}

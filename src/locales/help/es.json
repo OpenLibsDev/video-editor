@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primeros pasos",
+   "Los ajustes están a la izquierda y la vista previa a la derecha (en el móvil, la vista previa está arriba). Abra un vídeo con «Abrir un vídeo» o suelte el archivo sobre la vista previa: MP4, WebM, MOV, MKV, AVI y otros formatos. El vídeo se procesa en tu dispositivo con los códecs propios de tu navegador y nunca se sube."
+  ],
+  [
+   "Elegir el tramo",
+   "Arrastre los dos tiradores bajo el vídeo para fijar el inicio y el final, o escriba los tiempos (HH:MM:SS.mmm, MM:SS o segundos). «Inicio aquí» y «Final aquí» (teclas I y O) toman la posición actual. «Reproducir la selección» reproduce desde el inicio y se detiene en el final; «Vídeo completo» lo selecciona todo. Todos los cambios actúan sobre el tramo elegido."
+  ],
+  [
+   "Cambios y guardado",
+   "En «Cambios» marque los cambios que quiera: todos se aplican juntos en una sola pasada. «Tamaño» reduce la altura del fotograma (un vídeo más pequeño nunca se amplía). «Girar» gira o refleja la imagen. «Efecto» la pone en blanco y negro, sepia, más clara, con más contraste, invertida, desenfocada, más nítida o añade una viñeta. «Rótulo» dibuja un texto sobre el vídeo. «Velocidad» cambia el ritmo de 0,25× a 4× y conserva el tono de la voz. «Silenciar» quita el sonido. Sin cambios, solo se recorta el tramo elegido. En «Guardar como» elija «Vídeo» (MP4, WebM o MKV), GIF (una imagen animada con su propia paleta; incluye el giro, el efecto, el rótulo y la velocidad) o «Audio» (MP3, WAV u OGG; con la velocidad). La vista previa muestra al momento el efecto, el rótulo y la velocidad; el giro y el tamaño se ven en el resultado."
+  ],
+  [
+   "Rótulo",
+   "Elija «Rótulo», escriba el texto y elija la fuente en la tarjeta «Rótulo»: negrita, cursiva y tamaño en porcentaje de la altura del fotograma. Fije el color del texto, la posición (arriba, centro o abajo) y, si quiere, un fondo bajo el texto y su color. Solo se pueden dibujar en el vídeo fuentes TrueType / OpenType; puede subir su propio archivo de fuente."
+  ],
+  [
+   "Procesado y resultado",
+   "Pulse «Procesar» (Ctrl+Intro). No se descarga nada antes: los códecs del navegador hacen el trabajo, a menudo con aceleración por hardware. La barra muestra el avance; «Cancelar» lo detiene al instante. El resultado aparece bajo la vista previa, listo para reproducir, con su tamaño; «Descargar» lo guarda. Si algo sale mal, el mensaje indica el motivo y el Diario guarda el registro del motor."
+  ],
+  [
+   "Marca de agua",
+   "Marque «Marca de agua», pulse «Elegir una imagen» y elija una imagen (mejor un logotipo con fondo transparente). Elija la posición, el tamaño en % del ancho del fotograma y la opacidad; la vista previa la muestra al instante. Va en vídeos y GIF."
+  ],
+  [
+   "Banda sonora",
+   "Marque «Banda sonora», pulse «Elegir un sonido» y elija un archivo de sonido (MP3, WAV, OGG y otros, o un vídeo). «Sonido nuevo» ajusta su volumen; «Sonido propio del vídeo» deja debajo el sonido del vídeo (0 % lo sustituye). Un sonido más largo se corta con un breve fundido. Va en vídeos y en «Audio»."
+  ],
+  [
+   "Exportar, importar, deshacer y registro",
+   "«Exportar» descarga el resultado o guarda los ajustes como proyecto (.json); «Importar» carga ese proyecto. El proyecto guarda los ajustes, no el vídeo. «Restaurar el trabajo no guardado» en Importar recupera los últimos ajustes y vídeos de hasta 200 MB. Deshacer y Rehacer (Ctrl+Z, Ctrl+Y) recorren los ajustes, Ctrl+S guarda el proyecto. El registro lista cada acción."
+  ]
+ ]
+}

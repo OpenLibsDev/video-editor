@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "As configurações ficam à esquerda e a pré-visualização à direita (no celular, a pré-visualização fica no topo). Abra um vídeo em \"Abrir um vídeo\" ou solte o arquivo na pré-visualização: MP4, WebM, MOV, MKV, AVI e outros formatos. O vídeo é processado no seu dispositivo pelos codecs do seu navegador e nunca é enviado."
+  ],
+  [
+   "Escolher o trecho",
+   "Arraste as duas alças abaixo do vídeo para definir o início e o fim, ou digite os tempos (HH:MM:SS.mmm, MM:SS ou segundos). \"Início aqui\" e \"Fim aqui\" (teclas I e O) usam a posição atual. \"Reproduzir a seleção\" toca do início e para no fim; \"Vídeo inteiro\" seleciona tudo. Todas as alterações atuam no trecho escolhido."
+  ],
+  [
+   "Alterações e salvamento",
+   "Em \"Alterações\" marque as alterações que quiser: todas são aplicadas juntas em uma só passagem. \"Tamanho\" reduz a altura do quadro (um vídeo menor nunca é ampliado). \"Girar\" gira ou espelha a imagem. \"Efeito\" deixa a imagem em preto e branco, sépia, mais clara, com mais contraste, invertida, desfocada, mais nítida ou adiciona uma vinheta. \"Legenda\" desenha um texto sobre o vídeo. \"Velocidade\" muda o ritmo de 0,25× a 4× e mantém o tom da voz. \"Sem som\" remove o som. Sem alterações, só o trecho escolhido é cortado. Em \"Salvar como\" escolha \"Vídeo\" (MP4, WebM ou MKV), GIF (uma imagem animada com paleta própria; inclui a rotação, o efeito, a legenda e a velocidade) ou \"Áudio\" (MP3, WAV ou OGG; com a velocidade). A prévia mostra na hora o efeito, a legenda e a velocidade; a rotação e o tamanho aparecem no resultado."
+  ],
+  [
+   "Legenda",
+   "Escolha \"Legenda\", digite o texto e escolha a fonte no cartão \"Legenda\": negrito, itálico e tamanho em porcentagem da altura do quadro. Defina a cor do texto, a posição (em cima, no centro ou embaixo) e, se quiser, um fundo sob o texto e sua cor. Só fontes TrueType / OpenType podem ser desenhadas no vídeo; você pode enviar seu próprio arquivo de fonte."
+  ],
+  [
+   "Processamento e resultado",
+   "Clique em \"Processar\" (Ctrl+Enter). Nada é baixado antes: os codecs do navegador fazem o trabalho, muitas vezes com aceleração por hardware. A barra mostra o progresso; \"Cancelar\" para na hora. O resultado aparece abaixo da pré-visualização, pronto para tocar, com o tamanho; \"Baixar\" o salva. Se algo der errado, a mensagem indica o motivo e o Diário guarda o registro do mecanismo."
+  ],
+  [
+   "Marca d’água",
+   "Marque “Marca d’água”, toque em “Escolher uma imagem” e escolha uma imagem (de preferência um logotipo com fundo transparente). Escolha a posição, o tamanho em % da largura do quadro e a opacidade; a prévia mostra na hora. Vai para vídeos e GIFs."
+  ],
+  [
+   "Trilha sonora",
+   "Marque “Trilha sonora”, toque em “Escolher um som” e escolha um arquivo de som (MP3, WAV, OGG e outros, ou um vídeo). “Som novo” define o volume dele; “Som original do vídeo” mantém o som do vídeo por baixo (0% o substitui). Um som mais longo é cortado com um breve esmaecimento. Vai para vídeos e para “Áudio”."
+  ],
+  [
+   "Exportar, importar, desfazer e registro",
+   "\"Exportar\" baixa o resultado ou salva as configurações como projeto (.json); \"Importar\" carrega esse projeto. O projeto guarda as configurações, não o vídeo. \"Restaurar trabalho não salvo\" em Importar recupera as últimas configurações e vídeos de até 200 MB. Desfazer e Refazer (Ctrl+Z, Ctrl+Y) percorrem as configurações, Ctrl+S salva o projeto. O registro lista cada ação."
+  ]
+ ]
+}

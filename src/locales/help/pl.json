@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Pierwsze kroki",
+   "Ustawienia są po lewej, podgląd po prawej (na telefonie podgląd jest u góry). Otwórz wideo przyciskiem „Otwórz wideo” lub upuść plik na podgląd: MP4, WebM, MOV, MKV, AVI i inne formaty. Wideo jest przetwarzane na Twoim urządzeniu przez kodeki przeglądarki i nigdzie nie jest wysyłane."
+  ],
+  [
+   "Wybór fragmentu",
+   "Przeciągnij dwa uchwyty pod wideo, aby ustawić początek i koniec, albo wpisz czasy (GG:MM:SS.mmm, MM:SS lub sekundy). „Początek tutaj” i „Koniec tutaj” (klawisze I i O) biorą bieżącą pozycję. „Odtwórz zaznaczenie” gra od początku i zatrzymuje się na końcu; „Całe wideo” zaznacza wszystko. Wszystkie zmiany działają na wybranym fragmencie."
+  ],
+  [
+   "Zmiany i zapisywanie",
+   "W karcie „Zmiany” zaznacz dowolne zmiany: wszystkie działają razem w jednym przebiegu. „Rozmiar” zmniejsza wysokość klatki (mniejsze wideo nigdy nie jest powiększane). „Obrót” obraca lub odbija obraz. „Efekt” robi obraz czarno-biały, w sepii, jaśniejszy, bardziej kontrastowy, odwrócony, rozmyty, wyostrzony lub dodaje winietę. „Napis” rysuje tekst na wideo. „Prędkość” zmienia tempo od 0,25× do 4× i zachowuje wysokość głosu. „Wycisz” usuwa dźwięk. Bez zmian wycinany jest tylko wybrany fragment. W karcie „Zapisz jako” wybierz „Wideo” (MP4, WebM lub MKV), GIF (animowany obraz z własną paletą; obejmuje obrót, efekt, napis i prędkość) lub „Dźwięk” (MP3, WAV lub OGG; z prędkością). Podgląd od razu pokazuje efekt, napis i prędkość; obrót i rozmiar widać w wyniku."
+  ],
+  [
+   "Napis",
+   "Wybierz „Napis”, wpisz tekst i wybierz czcionkę w karcie „Napis”: pogrubienie, kursywa i rozmiar w procentach wysokości kadru. Ustaw kolor tekstu, położenie (u góry, na środku lub na dole) i, jeśli chcesz, tło pod tekstem i jego kolor. Do wideo można wrysować tylko czcionki TrueType / OpenType; możesz wgrać własny plik czcionki."
+  ],
+  [
+   "Przetwarzanie i wynik",
+   "Naciśnij „Przetwórz” (Ctrl+Enter). Nic nie jest pobierane wcześniej: pracę wykonują kodeki przeglądarki, często ze sprzętowym przyspieszeniem. Pasek pokazuje postęp; „Anuluj” zatrzymuje od razu. Wynik pojawia się pod podglądem, gotowy do odtworzenia, z rozmiarem; „Pobierz” go zapisuje. Jeśli coś pójdzie nie tak, komunikat podaje przyczynę, a Dziennik zachowuje dziennik silnika."
+  ],
+  [
+   "Znak wodny",
+   "Zaznacz „Znak wodny”, naciśnij „Wybierz obraz” i wybierz obraz (najlepiej logo z przezroczystym tłem). Wybierz położenie, rozmiar w % szerokości klatki i krycie; podgląd od razu go pokazuje. Trafia do filmów i GIF-ów."
+  ],
+  [
+   "Ścieżka dźwiękowa",
+   "Zaznacz „Ścieżka dźwiękowa”, naciśnij „Wybierz dźwięk” i wybierz plik dźwiękowy (MP3, WAV, OGG i inne albo wideo). „Nowy dźwięk” ustawia jego głośność; „Własny dźwięk filmu” zostawia pod spodem dźwięk filmu (0% go zastępuje). Dłuższy dźwięk jest przycinany z krótkim wyciszeniem. Trafia do filmów i do „Dźwięk”."
+  ],
+  [
+   "Eksport, import, cofanie i dziennik",
+   "„Eksport” pobiera wynik albo zapisuje ustawienia jako projekt (.json); „Import” wczytuje taki projekt. Projekt zawiera ustawienia, nie wideo. „Przywróć niezapisaną pracę” w Imporcie przywraca ostatnie ustawienia i wideo do 200 MB. Cofnij i Ponów (Ctrl+Z, Ctrl+Y) przechodzą po ustawieniach, Ctrl+S zapisuje projekt. Dziennik wymienia każdą czynność."
+  ]
+ ]
+}

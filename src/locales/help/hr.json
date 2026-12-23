@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Prvi koraci",
+   "Postavke su lijevo, pregled desno (na mobitelu je pregled gore). Otvorite video gumbom „Otvori video” ili ispustite datoteku na pregled: MP4, WebM, MOV, MKV, AVI i drugi formati. Videozapis se obrađuje na vašem uređaju kodecima vašeg preglednika i nikamo se ne prenosi."
+  ],
+  [
+   "Odabir dijela",
+   "Povucite dvije ručke ispod videa za početak i kraj ili upišite vremena (HH:MM:SS.mmm, MM:SS ili sekunde). „Početak ovdje” i „Kraj ovdje” (tipke I i O) uzimaju trenutačni položaj. „Reproduciraj odabir” svira od početka i staje na kraju; „Cijeli video” odabire sve. Sve izmjene rade na odabranom dijelu."
+  ],
+  [
+   "Izmjene i spremanje",
+   "U kartici „Izmjene” označite bilo koje izmjene: sve se primjenjuju zajedno u jednom prolazu. „Veličina” smanjuje visinu kadra (manji video nikad se ne povećava). „Zakretanje” okreće ili zrcali sliku. „Efekt” je čini crno-bijelom, u sepiji, svjetlijom, kontrastnijom, obrnutih boja, mutnom, oštrijom ili dodaje vinjetu. „Natpis” crta tekst preko videa. „Brzina” mijenja tempo od 0,25× do 4× i čuva visinu glasa. „Bez zvuka” uklanja zvuk. Bez izmjena samo se izreže odabrani dio. U kartici „Spremi kao” odaberite „Videozapis” (MP4, WebM ili MKV), GIF (animirana slika s vlastitom paletom; uključuje okretanje, efekt, natpis i brzinu) ili „Zvuk” (MP3, WAV ili OGG; s brzinom). Pregled odmah prikazuje efekt, natpis i brzinu; okretanje i veličina vide se u rezultatu."
+  ],
+  [
+   "Natpis",
+   "Odaberite „Natpis”, upišite tekst i odaberite font u kartici „Natpis”: podebljano, kurziv i veličinu u postocima visine kadra. Postavite boju teksta, položaj (gore, sredina ili dolje) i po želji pozadinu ispod teksta i njezinu boju. U video se mogu iscrtati samo fontovi TrueType / OpenType; možete prenijeti vlastitu datoteku fonta."
+  ],
+  [
+   "Obrada i rezultat",
+   "Pritisnite „Obradi” (Ctrl+Enter). Ništa se ne preuzima unaprijed: posao obavljaju kodeci preglednika, često uz hardversko ubrzanje. Traka pokazuje napredak; „Odustani” odmah zaustavlja. Rezultat se pojavljuje ispod pregleda, spreman za reprodukciju, s veličinom; „Preuzmi” ga sprema. Ako nešto pođe po zlu, poruka navodi razlog, a Dnevnik čuva zapisnik pogona."
+  ],
+  [
+   "Vodeni žig",
+   "Označite „Vodeni žig”, pritisnite „Odaberi sliku” i odaberite sliku (najbolje logotip s prozirnom pozadinom). Odaberite položaj, veličinu u % širine kadra i neprozirnost; pregled ga odmah prikazuje. Ide u videozapise i GIF-ove."
+  ],
+  [
+   "Zvučni zapis",
+   "Označite „Zvučni zapis”, pritisnite „Odaberi zvuk” i odaberite zvučnu datoteku (MP3, WAV, OGG i druge ili video). „Novi zvuk” postavlja njegovu glasnoću; „Vlastiti zvuk videa” zadržava ispod njega zvuk videa (0 % ga zamjenjuje). Dulji zvuk se reže s kratkim stišavanjem. Ide u videozapise i u „Zvuk”."
+  ],
+  [
+   "Izvoz, uvoz, poništavanje i zapisnik",
+   "„Izvoz” preuzima rezultat ili sprema postavke kao projekt (.json); „Uvoz” učitava takav projekt. Projekt čuva postavke, ne video. „Vrati nespremljeni rad” u Uvozu vraća zadnje postavke i videe do 200 MB. Poništi i Ponovi (Ctrl+Z, Ctrl+Y) prolaze kroz postavke, Ctrl+S sprema projekt. Zapisnik navodi svaku radnju."
+  ]
+ ]
+}

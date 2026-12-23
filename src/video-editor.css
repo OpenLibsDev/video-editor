@@ -1,0 +1,25 @@
+/* video-editor — only what Bootstrap has no class for. */
+/* the timeline: a track with the selected part, the play position and two handles (two range inputs on top of each other) */
+.ve-timeline { position: relative; height: 44px; user-select: none; touch-action: none; }
+.ve-track { position: absolute; inset-inline: 0; top: 50%; height: 10px; transform: translateY(-50%); background: var(--bs-secondary-bg); border: 1px solid var(--bs-border-color); border-radius: 5px; overflow: hidden; }
+.ve-region { position: absolute; top: 0; bottom: 0; background: rgba(var(--bs-primary-rgb), .45); border-inline: 2px solid var(--bs-primary); }
+.ve-playhead { position: absolute; top: 6px; bottom: 6px; width: 2px; margin-inline-start: -1px; background: var(--bs-emphasis-color); pointer-events: none; }
+.ve-range { position: absolute; inset-inline: 0; top: 0; width: 100%; height: 44px; margin: 0; background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.ve-range.ve-top { z-index: 2; }
+.ve-range::-webkit-slider-runnable-track { background: transparent; }
+.ve-range::-moz-range-track { background: transparent; }
+.ve-range::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 14px; height: 32px; border-radius: 4px; background: var(--bs-primary); border: 2px solid var(--bs-body-bg); cursor: ew-resize; }
+.ve-range::-moz-range-thumb { pointer-events: auto; width: 14px; height: 32px; border-radius: 4px; background: var(--bs-primary); border: 2px solid var(--bs-body-bg); cursor: ew-resize; }
+.ve-range:focus-visible::-webkit-slider-thumb { outline: 3px solid rgba(var(--bs-primary-rgb), .4); }
+.ve-video { max-height: 60vh; }
+.ve-drop { border-style: dashed !important; }
+.ve-tc { font-variant-numeric: tabular-nums; }
+/* the preview of the edits over the video: the caption and the vignette (the filter is a CSS filter of the video) */
+.ve-cap, .ve-vig, .ve-wm { position: absolute; pointer-events: none; }
+.ve-thumb { width: 40px; height: 40px; object-fit: contain; border-radius: .25rem; background: var(--bs-secondary-bg); }
+.ve-cap { display: flex; flex-direction: column; align-items: center; text-align: center; white-space: pre-line; line-height: 1.2; }
+.ve-cap span { display: inline-block; padding: .35em; }
+.ve-vig { background: radial-gradient(circle farthest-corner at center, transparent 35%, rgba(0, 0, 0, .75) 100%); }
+
+/* the start and the end of the cut: in a very narrow window (the OS on a phone) one under the other, the whole time fits */
+@media (max-width:299.98px){.ve-trim>.col-6{width:100%}}

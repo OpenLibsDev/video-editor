@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "As definições estão à esquerda e a pré-visualização à direita (no telemóvel, a pré-visualização fica em cima). Abra um vídeo com «Abrir um vídeo» ou largue o ficheiro na pré-visualização: MP4, WebM, MOV, MKV, AVI e outros formatos. O vídeo é processado no seu dispositivo pelos codecs do seu navegador e nunca é enviado."
+  ],
+  [
+   "Escolher o troço",
+   "Arraste as duas pegas por baixo do vídeo para fixar o início e o fim, ou escreva os tempos (HH:MM:SS.mmm, MM:SS ou segundos). «Início aqui» e «Fim aqui» (teclas I e O) usam a posição atual. «Reproduzir a seleção» reproduz desde o início e para no fim; «Vídeo inteiro» seleciona tudo. Todas as alterações atuam no troço escolhido."
+  ],
+  [
+   "Alterações e gravação",
+   "Em «Alterações» marque as alterações que quiser: todas são aplicadas em conjunto numa só passagem. «Tamanho» reduz a altura do fotograma (um vídeo mais pequeno nunca é ampliado). «Rodar» roda ou espelha a imagem. «Efeito» põe-na a preto e branco, sépia, mais clara, com mais contraste, invertida, desfocada, mais nítida ou acrescenta uma vinheta. «Legenda» desenha um texto sobre o vídeo. «Velocidade» muda o ritmo de 0,25× a 4× e mantém o tom da voz. «Sem som» retira o som. Sem alterações, apenas se corta o troço escolhido. Em «Guardar como» escolha «Vídeo» (MP4, WebM ou MKV), GIF (uma imagem animada com a sua própria paleta; inclui a rotação, o efeito, a legenda e a velocidade) ou «Áudio» (MP3, WAV ou OGG; com a velocidade). A pré-visualização mostra logo o efeito, a legenda e a velocidade; a rotação e o tamanho veem-se no resultado."
+  ],
+  [
+   "Legenda",
+   "Escolha «Legenda», escreva o texto e escolha o tipo de letra no cartão «Legenda»: negrito, itálico e tamanho em percentagem da altura da imagem. Defina a cor do texto, a posição (em cima, ao centro ou em baixo) e, se quiser, um fundo sob o texto e a sua cor. Só se podem desenhar no vídeo tipos de letra TrueType / OpenType; pode carregar o seu próprio ficheiro."
+  ],
+  [
+   "Processamento e resultado",
+   "Prima «Processar» (Ctrl+Enter). Nada é transferido antes: os codecs do navegador fazem o trabalho, muitas vezes com aceleração por hardware. A barra mostra o progresso; «Cancelar» para de imediato. O resultado aparece sob a pré-visualização, pronto a reproduzir, com o tamanho; «Transferir» guarda-o. Se algo correr mal, a mensagem indica o motivo e o Diário guarda o registo do motor."
+  ],
+  [
+   "Marca de água",
+   "Marque «Marca de água», prima «Escolher uma imagem» e escolha uma imagem (de preferência um logótipo com fundo transparente). Escolha a posição, o tamanho em % da largura da imagem e a opacidade; a pré-visualização mostra-a logo. Vai para vídeos e GIF."
+  ],
+  [
+   "Banda sonora",
+   "Marque «Banda sonora», prima «Escolher um som» e escolha um ficheiro de som (MP3, WAV, OGG e outros, ou um vídeo). «Som novo» define o seu volume; «Som próprio do vídeo» mantém por baixo o som do vídeo (0% substitui-o). Um som mais longo é cortado com um curto desvanecimento. Vai para vídeos e para «Áudio»."
+  ],
+  [
+   "Exportar, importar, anular e registo",
+   "«Exportar» transfere o resultado ou guarda as definições como projeto (.json); «Importar» carrega esse projeto. O projeto guarda as definições, não o vídeo. «Restaurar trabalho não guardado» em Importar recupera as últimas definições e vídeos até 200 MB. Anular e Refazer (Ctrl+Z, Ctrl+Y) percorrem as definições, Ctrl+S guarda o projeto. O registo lista todas as ações."
+  ]
+ ]
+}

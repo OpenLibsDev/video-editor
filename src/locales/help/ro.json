@@ -1,0 +1,36 @@
+{
+ "sections": [
+  [
+   "Primii pași",
+   "Setările sunt în stânga, previzualizarea în dreapta (pe telefon previzualizarea este sus). Deschideți un video cu „Deschide un video” sau trageți fișierul pe previzualizare: MP4, WebM, MOV, MKV, AVI și alte formate. Videoclipul este procesat pe dispozitivul tău de codecurile browserului și nu este încărcat nicăieri. și nu este încărcat nicăieri."
+  ],
+  [
+   "Alegerea fragmentului",
+   "Trageți cele două mânere de sub video pentru a stabili începutul și sfârșitul sau scrieți timpii (HH:MM:SS.mmm, MM:SS sau secunde). „Început aici” și „Sfârșit aici” (tastele I și O) preiau poziția curentă. „Redă selecția” redă de la început și se oprește la sfârșit; „Tot videoclipul” selectează tot. Toate modificările lucrează pe fragmentul ales."
+  ],
+  [
+   "Modificări și salvare",
+   "În „Modificări” bifați modificările dorite: toate se aplică împreună, într-o singură trecere. „Dimensiune” micșorează înălțimea cadrului (un video mai mic nu este niciodată mărit). „Rotire” rotește sau oglindește imaginea. „Efect” o face alb-negru, sepia, mai luminoasă, mai contrastantă, inversată, încețoșată, mai clară sau adaugă o vignetă. „Subtitrare” desenează un text peste video. „Viteză” schimbă tempoul de la 0,25× la 4× și păstrează înălțimea vocii. „Fără sunet” elimină sunetul. Fără modificări se decupează doar fragmentul ales. În „Salvează ca” alegeți „Video” (MP4, WebM sau MKV), GIF (o imagine animată cu paleta ei; include rotirea, efectul, textul și viteza) sau „Audio” (MP3, WAV sau OGG; cu viteza). Previzualizarea arată imediat efectul, textul și viteza; rotirea și mărimea se văd în rezultat."
+  ],
+  [
+   "Text",
+   "Alegeți „Text”, apoi scrieți textul și alegeți fontul în cardul „Text”: aldin, cursiv și mărimea în procente din înălțimea cadrului. Stabiliți culoarea textului, poziția (sus, centru sau jos) și, dacă doriți, un fundal sub text și culoarea lui. Doar fonturile TrueType / OpenType pot fi desenate în video; puteți încărca propriul fișier de font."
+  ],
+  [
+   "Procesare și rezultat",
+   "Apăsați „Procesează” (Ctrl+Enter). Nu se descarcă nimic înainte: codecurile browserului fac treaba, adesea cu accelerare hardware. Bara arată progresul; „Anulează” oprește imediat. Rezultatul apare sub previzualizare, gata de redare, cu mărimea; „Descarcă” îl salvează. Dacă ceva nu merge, mesajul numește motivul, iar Jurnalul păstrează jurnalul motorului."
+  ],
+  [
+   "Filigran",
+   "Bifați „Filigran”, apăsați „Alege o imagine” și alegeți o imagine (cel mai bine un logo cu fundal transparent). Alegeți poziția, mărimea în % din lățimea cadrului și opacitatea; previzualizarea îl arată imediat. Intră în videoclipuri și GIF-uri."
+  ],
+  [
+   "Coloană sonoră",
+   "Bifați „Coloană sonoră”, apăsați „Alege un sunet” și alegeți un fișier audio (MP3, WAV, OGG și altele sau un video). „Sunet nou” îi stabilește volumul; „Sunetul propriu al videoclipului” păstrează dedesubt sunetul videoclipului (0% îl înlocuiește). Un sunet mai lung se taie cu o scurtă estompare. Intră în videoclipuri și în „Audio”."
+  ],
+  [
+   "Export, import, anulare și jurnal",
+   "„Exportă” descarcă rezultatul sau salvează setările ca proiect (.json); „Importă” încarcă un astfel de proiect. Proiectul păstrează setările, nu videoclipul. „Restaurează lucrul nesalvat” din Import aduce înapoi ultimele setări și videoclipuri de până la 200 MB. Anulare și Refacere (Ctrl+Z, Ctrl+Y) parcurg setările, Ctrl+S salvează proiectul. Jurnalul listează fiecare acțiune."
+  ]
+ ]
+}
