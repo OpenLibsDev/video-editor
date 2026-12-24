@@ -23,3 +23,6 @@
 
 /* the start and the end of the cut: in a very narrow window (the OS on a phone) one under the other, the whole time fits */
 @media (max-width:299.98px){.ve-trim>.col-6{width:100%}}
+/* the edits and the outputs, two in a row on a phone or in a narrow window: less padding and a smaller name, and a name
+   longer than its tile ("Geschwindigkeit", "Wasserzeichen") is hyphenated where the language allows, not cut anywhere */
+@media (max-width:575.98px){.ve-op{--bs-btn-padding-x:.375rem;--bs-btn-font-size:.875rem;hyphens:auto}}

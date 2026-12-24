@@ -126,7 +126,7 @@ function jobLabel() {
 function toggle(group, type, value, icon, text) {
     const col = h("div", "col");
     const input = h("input", "btn-check"); input.type = type; input.name = group; input.id = group + "-" + value; input.value = value; input.autocomplete = "off";
-    const label = h("label", "btn btn-outline-secondary w-100 h-100 d-flex flex-column align-items-center gap-1 py-2 small");
+    const label = h("label", "btn btn-outline-secondary ve-op w-100 h-100 d-flex flex-column align-items-center gap-1 py-2 small");
     label.htmlFor = input.id;
     const i = h("i", "bi bi-" + icon + " fs-5"); i.setAttribute("aria-hidden", "true");
     label.append(i, h("span", "", text));
