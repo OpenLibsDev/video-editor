@@ -57,7 +57,7 @@
     "@openlibsdev/font-forge": "^1.1.0",
     "@openlibsdev/image-forge": "^1.1.0",
     "gifenc": "^1.0.3",
-    "mediabunny": "^1.66.0"
+    "mediabunny": "^1.66.8"
   },
   "peerDependencies": {
     "@openlibsdev/app-kit": "^1.0.0"

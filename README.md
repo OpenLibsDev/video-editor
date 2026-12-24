@@ -163,7 +163,7 @@ The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for 
       "harfbuzzjs": "https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/index.mjs",
       "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
       "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm",
-      "mediabunny": "https://cdn.jsdelivr.net/npm/mediabunny@1.66.0/dist/bundles/mediabunny.min.mjs"
+      "mediabunny": "https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"
     }
   }
   </script>
@@ -242,7 +242,7 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
-| [mediabunny](https://mediabunny.dev) | 1.66.0 | MPL-2.0 |
+| [mediabunny](https://mediabunny.dev) | 1.66.8 | MPL-2.0 |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
 

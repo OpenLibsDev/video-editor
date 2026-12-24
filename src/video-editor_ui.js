@@ -60,6 +60,21 @@ function status(kind, msg) {
     el.className = "alert py-2 px-3 small mt-3 mb-0" + (msg ? " alert-" + kind : " d-none");
     el.textContent = msg || "";
 }
+/* why processing failed: under the progress bar, where the eyes are after pressing the button (on a phone the top
+   of the page is far away); a template without #runError gets it in the status line */
+function runError(msg) {
+    const el = $("runError");
+    if (!el) { if (msg) status("danger", msg); return; }
+    el.textContent = msg || "";
+    el.classList.toggle("d-none", !msg);
+    if (msg) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+/* the codecs of a result, by the names people know ("H.264 + AAC") */
+const CODEC_NAMES = { avc: "H.264", hevc: "H.265", vp8: "VP8", vp9: "VP9", av1: "AV1", aac: "AAC", opus: "Opus", mp3: "MP3", "pcm-s16": "PCM" };
+function codecText(c) {
+    if (!c) return "";
+    return [c.video, c.audio].filter(function (x) { return x && CODEC_NAMES[x]; }).map(function (x) { return CODEC_NAMES[x]; }).join(" + ");
+}
 /* ----- undo steps of the settings (App-Kit keeps the history); a change becomes a step after a short pause ----- */
 function changed() { if (app) app.touch(); }
 function snapshot() { clearTimeout(snapTimer); snapTimer = null; if (app) app.commit(); }
@@ -335,7 +350,7 @@ async function run() {
         log("action", t("logDone", { name: r.name, size: sizeText(r.blob.size), sec: ((performance.now() - started) / 1000).toFixed(1) }));
     } catch (e) {
         if (e && e.cancelled) { setProgress(0, t("prog.cancelled")); log("hint", t("logCancelled")); }
-        else { setProgress(0, t("prog.failed")); status("danger", t("err.run") + " " + errText(e)); log("error", t("err.run") + " " + errText(e)); }
+        else { setProgress(0, t("prog.failed")); runError(t("err.run") + " " + errText(e)); log("error", t("err.run") + " " + errText(e)); }
     } finally {
         setBusy(false); renderEngineLog();
     }
@@ -346,6 +361,7 @@ function cancel() {
     log("action", t("logCancel"));
 }
 function clearResult() {
+    runError("");
     $("resultMedia").querySelectorAll("video, audio, img").forEach(function (m) { m.removeAttribute("src"); if (m.load) m.load(); });   // let go of the file before its address is freed
     $("resultBlock").classList.add("d-none"); $("resultMedia").innerHTML = "";
     if (resultUrl) URL.revokeObjectURL(resultUrl);
@@ -363,6 +379,8 @@ function showResult(r) {
     $("resultMedia").appendChild(media);
     $("resultName").textContent = r.name;
     $("resultSize").textContent = sizeText(r.blob.size);
+    const codecs = codecText(r.codecs);
+    if ($("resultCodecs")) $("resultCodecs").textContent = codecs ? " · " + codecs : "";
     $("resultBlock").classList.remove("d-none");
     $("exportResultBtn").disabled = false;
     $("resultBlock").scrollIntoView({ behavior: "smooth", block: "nearest" });

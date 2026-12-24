@@ -22,7 +22,10 @@
  *
  * Codecs: MP4 and MKV get H.264 when the browser can encode it (else VP9 or AV1), and AAC sound (else Opus:
  * Chrome on Linux has no AAC encoder). WebM gets VP8 + Opus. The plan names the codecs wanted; the result
- * names the codecs used.
+ * names the codecs used. A cut of the whole frame keeps the video's own packets where the container takes its
+ * codec and the cut starts on a key frame (no quality lost, fast); everything else is encoded again. A browser
+ * that says it encodes a codec and then fails with it gets the job again with the next codecs (the sound first:
+ * AAC -> Opus, then H.264 -> VP9 -> AV1).
  *
  * Bare imports (resolved by the page's import map):
  *   "mediabunny"           containers + WebCodecs pipeline (MPL-2.0, used unmodified)
@@ -76,6 +79,8 @@ const MIME = { mp4: "video/mp4", webm: "video/webm", mkv: "video/x-matroska", gi
 /* the codecs wanted per container, best first (Mediabunny names) */
 const VIDEO_CODECS = { mp4: ["avc", "vp9", "av1"], mkv: ["avc", "vp9", "av1"], webm: ["vp8", "vp9", "av1"] };
 const AUDIO_CODECS = { mp4: ["aac", "opus"], mkv: ["aac", "opus"], webm: ["opus"], ogg: ["opus"] };
+/* failures that other codecs cannot mend (a job is done again with other codecs after any other failure) */
+const NO_RETRY = ["noVideo", "noAudio", "noSoundtrack", "noText", "noWatermark", "noEncoder"];
 
 const DEFAULTS = {
     in: 0, out: 0, output: "video",
@@ -512,9 +517,11 @@ function createEngine() {
             const srcV = vt ? await vt.getCodec() : null, keepV = plan.copy && !process && plan.video && plan.video.codecs.indexOf(srcV) >= 0;
             if (plan.video && vt) {
                 codecs.video = keepV ? srcV : await videoCodec(plan.video.codecs, outW, outH);
-                videoOpts = Object.assign({ codec: codecs.video, quality: QUALITY_HIGH, allowTransformationMetadata: false },
+                // a quality asks for encoding again, so it is given only where the packets are not to be kept (Mediabunny
+                // still encodes again where it must: a rotated source, a cut that does not start on a key frame)
+                videoOpts = Object.assign({ codec: codecs.video, allowTransformationMetadata: false },
                     plan.video.height ? { height: plan.video.height } : {}, plan.video.rotate ? { rotate: plan.video.rotate } : {},
-                    plan.video.flip ? { flip: true } : {}, process ? { process: process } : {}, keepV ? {} : { forceTranscode: true });
+                    plan.video.flip ? { flip: true } : {}, process ? { process: process } : {}, keepV ? {} : { quality: QUALITY_HIGH, forceTranscode: true });
             }
             let audioOpts = { discard: true };
             if (plan.audio) {
@@ -526,7 +533,10 @@ function createEngine() {
                     else if (opts.onLog) opts.onLog("audio: this browser cannot encode " + plan.audio.codecs.join(" / ") + " — the result has no sound");
                 }
             }
-            const conversion = await Conversion.init({ input: input, output: output, trim: { start: plan.start, end: plan.end }, video: videoOpts, audio: audioOpts });
+            plan.used = codecs;
+            // packets are kept only from a key frame exactly at the start: else the result would begin before the cut
+            const conversion = await Conversion.init({ input: input, output: output, trim: { start: plan.start, end: plan.end }, video: videoOpts, audio: audioOpts,
+                copy: { boundaryTolerance: 0 } });
             if (!conversion.isValid) throw fail("invalid", "cannot convert: " + conversion.discardedTracks.map(function (d) { return d.reason; }).join(", "));
             conversion.discardedTracks.forEach(function (d) { if (opts.onLog) opts.onLog("left out: " + d.track.type + " track (" + d.reason + ")"); });
             current = conversion;
@@ -589,6 +599,7 @@ function createEngine() {
         if (plan.audioFormat === "mp3") return { blob: await mp3Blob(a.channels, a.sampleRate, function (p) { pr(0.6 + p * 0.4); }), codecs: { video: null, audio: "mp3" } };
         const codec = await audioCodec(plan.audio.codecs, a.channels.length, a.sampleRate);
         if (!codec) throw fail("noEncoder", "this browser cannot encode Opus sound");
+        plan.used = { video: null, audio: codec };
         const target = new BufferTarget(), output = new Output({ format: outputFormat("ogg"), target: target });
         const src = new AudioBufferSource({ codec: codec, bitrate: 160000 });
         output.addAudioTrack(src); await output.start();
@@ -645,6 +656,7 @@ function createEngine() {
                     if (acodec) { asrc = new AudioBufferSource({ codec: acodec, bitrate: 160000 }); output.addAudioTrack(asrc); }
                 }
             }
+            plan.used = { video: vcodec, audio: acodec };
             if (opts.onLog) opts.onLog(plan.op + ": " + plan.container.toUpperCase() + ", " + vcodec + " + " + (acodec || "no sound") + ", " + g.w + "×" + g.h);
             await output.start();
             if (asrc) await asrc.add(audioBuffer(sound.channels, sound.sampleRate));
@@ -665,19 +677,46 @@ function createEngine() {
         } finally { try { input.dispose(); } catch (_) {} }
     }
 
+    /* the same job with what is left to try after a failure (null: nothing): the next sound codec of the container
+       (AAC -> Opus), then the video encoded again instead of its packets kept, then the next video codec
+       (H.264 -> VP9 -> AV1). p.used: the codecs the failed try chose. */
+    function nextTry(p) {
+        const u = p.used;
+        if (!u) return null;
+        const rest = function (list, c) { const i = list ? list.indexOf(c) : -1; return i >= 0 && i < list.length - 1 ? list.slice(i + 1) : null; };
+        const a = p.audio && u.audio ? rest(p.audio.codecs, u.audio) : null;
+        if (a) return Object.assign({}, p, { audio: Object.assign({}, p.audio, { codecs: a }), used: null });
+        if (p.copy && p.kind === "convert" && u.video) return Object.assign({}, p, { copy: false, used: null });
+        const v = p.video && u.video ? rest(p.video.codecs, u.video) : null;
+        if (v) return Object.assign({}, p, { video: Object.assign({}, p.video, { codecs: v }), copy: false, used: null });
+        return null;
+    }
     async function run(file, job, opts) {
         opts = opts || {};
         cancelled = false;
         const plan = buildJob(job, { hasAudio: opts.hasAudio !== false, height: opts.frameHeight || 0, sourceName: file.name, soundtrack: !!opts.soundtrack });
-        try {
-            const r = await ({ convert: runConvert, gif: runGif, audio: runAudio, speed: runSpeed })[plan.kind](file, plan, opts);
-            check();
-            if (!r.blob.size) throw fail("empty", "the result is empty");
-            if (opts.onProgress) opts.onProgress(1);
-            return { blob: r.blob, name: plan.name, mime: plan.mime, ext: plan.ext, plan: plan, codecs: r.codecs };
-        } catch (e) {
-            if (cancelled) throw Object.assign(fail("cancelled", "cancelled"), { cancelled: true });
-            throw e;
+        const work = ({ convert: runConvert, gif: runGif, audio: runAudio, speed: runSpeed })[plan.kind];
+        let p = plan, first = null;
+        // a browser can say that it encodes a codec and then fail with it (a phone's own AAC or H.264 encoder, a
+        // container that does not take what an encoder gives): the job is done again with the next codecs (nextTry),
+        // up to three times; the error of the first try is the one reported when every try fails
+        for (let tries = 0; ; tries++) {
+            try {
+                const r = await work(file, p, opts);
+                check();
+                if (!r.blob.size) throw fail("empty", "the result is empty");
+                if (opts.onProgress) opts.onProgress(1);
+                return { blob: r.blob, name: plan.name, mime: plan.mime, ext: plan.ext, plan: p, codecs: r.codecs };
+            } catch (e) {
+                if (cancelled) throw Object.assign(fail("cancelled", "cancelled"), { cancelled: true });
+                first = first || e;
+                const next = tries < 3 && !(e && NO_RETRY.indexOf(e.code) >= 0) ? nextTry(p) : null;
+                if (opts.onLog && p.used) opts.onLog("failed: " + p.container.toUpperCase() + ", " + (p.used.video || "no video") + " + " + (p.used.audio || "no sound") +
+                    (p.copy && p.kind === "convert" && p.used.video ? " (copy where possible)" : "") + ": " + (e && e.message ? e.message : String(e)) + (next ? " -> once more with other codecs" : ""));
+                if (!next) throw first;
+                if (opts.onProgress) opts.onProgress(0);
+                p = next;
+            }
         }
     }
     /* Stops at once (a running job rejects with .cancelled). */
