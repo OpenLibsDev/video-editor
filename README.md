@@ -1,5 +1,7 @@
 # Video editor
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/video-editor?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/video-editor) [![CI](https://github.com/OpenLibsDev/video-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/video-editor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/video-editor/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/lib/video-editor/)
+
 **Video editing in the browser on WebCodecs: trim, convert to MP4, WebM or MKV, make a GIF, extract the sound, change speed, size, rotation, apply filters and add captions. The file never leaves the computer and no codec is downloaded.**
 
 [Live app](https://openlibs.dev/en/app/video-editor/) · [Documentation](https://openlibs.dev/en/lib/video-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/video-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
@@ -10,6 +12,8 @@
 - **the app** — `import { init } from "@openlibsdev/video-editor/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
 
 It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
+
+**Documentation in 29 languages:** [العربية](https://openlibs.dev/ar/lib/video-editor/) · [བོད་ཡིག](https://openlibs.dev/bo/lib/video-editor/) · [Català](https://openlibs.dev/ca/lib/video-editor/) · [Čeština](https://openlibs.dev/cs/lib/video-editor/) · [Deutsch](https://openlibs.dev/de/lib/video-editor/) · [English](https://openlibs.dev/en/lib/video-editor/) · [Español](https://openlibs.dev/es/lib/video-editor/) · [Euskara](https://openlibs.dev/eu/lib/video-editor/) · [فارسی](https://openlibs.dev/fa/lib/video-editor/) · [Français](https://openlibs.dev/fr/lib/video-editor/) · [עברית](https://openlibs.dev/he/lib/video-editor/) · [हिन्दी](https://openlibs.dev/hi/lib/video-editor/) · [Hrvatski](https://openlibs.dev/hr/lib/video-editor/) · [Magyar](https://openlibs.dev/hu/lib/video-editor/) · [Bahasa Indonesia](https://openlibs.dev/id/lib/video-editor/) · [Íslenska](https://openlibs.dev/is/lib/video-editor/) · [Italiano](https://openlibs.dev/it/lib/video-editor/) · [日本語](https://openlibs.dev/ja/lib/video-editor/) · [한국어](https://openlibs.dev/ko/lib/video-editor/) · [Polski](https://openlibs.dev/pl/lib/video-editor/) · [Português](https://openlibs.dev/pt/lib/video-editor/) · [Português (Brasil)](https://openlibs.dev/pt-BR/lib/video-editor/) · [Română](https://openlibs.dev/ro/lib/video-editor/) · [Русский](https://openlibs.dev/ru/lib/video-editor/) · [Shqip](https://openlibs.dev/sq/lib/video-editor/) · [Türkçe](https://openlibs.dev/tr/lib/video-editor/) · [Українська](https://openlibs.dev/uk/lib/video-editor/) · [简体中文](https://openlibs.dev/zh-Hans/lib/video-editor/) · [繁體中文](https://openlibs.dev/zh-Hant/lib/video-editor/)
 
 ## Install
 
@@ -122,6 +126,16 @@ Some files are loaded only when they are needed (`@imagemagick/magick-wasm`, `@i
 - `engine.terminate()` — Stops the current job.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/video-editor/ · TypeScript types: `index.d.ts`.
+
+## React, Vue and Svelte
+
+Ready components, one file each: they draw when they mount, follow new props and clean up when they unmount.
+
+- React 18 and 19: [`examples/react/VideoTrim.jsx`](https://github.com/OpenLibsDev/video-editor/blob/main/examples/react/VideoTrim.jsx)
+- Vue 3 (`<script setup>`): [`examples/vue/VideoTrim.vue`](https://github.com/OpenLibsDev/video-editor/blob/main/examples/vue/VideoTrim.vue)
+- Svelte 5 (runes): [`examples/svelte/VideoTrim.svelte`](https://github.com/OpenLibsDev/video-editor/blob/main/examples/svelte/VideoTrim.svelte)
+
+Install the library with npm, and give the page the import map of the files it loads at run time (above). With server rendering (Next.js, Nuxt, SvelteKit), show the component only in the browser. On the [documentation page](https://openlibs.dev/en/lib/video-editor/#usage) each one opens as a ready Vite project on StackBlitz.
 
 ## The app
 
@@ -242,12 +256,16 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [gifenc](https://github.com/mattdesl/gifenc) | 1.0.3 | MIT |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 | [mediabunny](https://mediabunny.dev) | 1.66.8 | MPL-2.0 |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/video-editor/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/video-editor/blob/main/SECURITY.md) says.
 
 ## License
 
