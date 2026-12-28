@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/video-editor/) · [Documentation](https://openlibs.dev/en/lib/video-editor/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/video-editor) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/video-editor/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/video-editor/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/video-editor/main/.github/screenshots/light.png" alt="Video editor: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/video-editor` is the code of the free [Video editor](https://openlibs.dev/en/app/video-editor/) app on OpenLibs, in two parts:
 
 - **the library** — `import VideoEditor from "@openlibsdev/video-editor"`: an ES module with no interface and no texts, for your own UI;
